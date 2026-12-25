@@ -1,0 +1,687 @@
+@@1:140
+\begin{lemma}[Amplitude]
+@@141:146
+On $0\le w\le1.6/\sqrt{3.6}$ the individual moduli are between $.999$ and $1.2$.
+\end{lemma}
+\begin{proof}
+Let $p$ denote a bracket length divided by $R$. Put $\xi=x-iw$ and
+$K(p)=|1-e^{-p\xi}|/(1-e^{-px})$ for $x>0$. Then
+\[
+ K(p)^2=1+\sin^2(pw/2)/\sinh^2(px/2).
+\]
+The normalized inverse bracket has modulus $K(\eta)/K(p)$. All formulas
+for ratios at $x=0$ are interpreted by continuity. At $x=2$, $K(\eta)^2\le1+w^2/4$
+by $|\sin u|\le |u|$ and $\sinh u\ge u$ for $u\ge0$. In the compact case
+$p\le1$, since even the largest length $m+\ell+1$ is at most $n$.
+The function $\sin u/u$ decreases on $[0,\pi]$ by
+$\sin u-u\cos u=\int_0^u v\sin v\,dv$, and $\sinh u/u$ increases by its series.
+Thus $K(\eta)^2\le1+(w/x)^2$ and
+$K(p)^2\ge1+(w/x)^2/(S(w)^2\sinh^2 1)$.
+The quotient of square roots is at most $S(w)\sinh1<1.18S(w)$.
+
+For a preceding ratio of consecutive brackets integrate in its scaled length
+over a distance $\eta$. The derivative of $\log(1-e^{-p\xi})$ in $p$ is
+$J(p\xi)/p$, where $J(y)=y/(e^y-1)$. Subtract the value at $w=0$.
+The derivative in the angle variable $w'$ is $-iJ'(p(x-iw'))$.
+Consequently the absolute complex logarithmic change is at most
+$\eta w\sup |J'|$. Put $y=u-iv=p(x-iw')$. Integration gives
+\[
+ (e^y-1)^2 J'(y)=e^y(1-y)-1=-y^2\int_0^1 s e^{sy}\,ds .
+\]
+For real $u\ge0$, $-J'(u)\le1/2$ because
+$(e^u-1)^2-2(1+(u-1)e^u)=2e^u(\sinh u-u)\ge0$. Hence
+\[
+ |J'(y)|\le \frac12\frac{u^2+v^2}{u^2}
+ \frac{\sinh^2(u/2)}{\sinh^2(u/2)+\sin^2(v/2)} .
+\]
+For $x=2$ omit the sine to get $(1+w^2/4)/2$.
+For compact parameters divide the last denominator by $\sinh^2(u/2)$
+and use the bound for $K(p)$ at $w'$ to get
+$\tfrac12 S(w)^2\sinh^2 1<.70S(w)^2$. Removable limits apply at zero.
+There are at most three ratios. Since $3(.70)/66<.032$ and
+$3/(2\cdot25)=.06$, exponentiation proves \eqref{eq:4}.
+
+On the shorter arc $w<.844$, project each normalized compact bracket
+onto the line of its middle angle. Each projected unit vector contributes
+at least $\cos(w/2)$ times its positive weight. The two upper bounds become
+\[
+ \sec(.422)e^{.032(.844) S(.844)^2}<1.13,\qquad
+ \sqrt{1+.422^2}\,e^{.06(.844)(1+.422^2)}<1.16 .
+\]
+Every inverse bracket has normalized modulus at least one by the triangle
+inequality. A preceding ratio has modulus $K(p-\eta)/K(p)$, with $p$
+the larger scaled length. Up to $pw=2\pi$, the quotient
+$\sin(pw/2)/\sinh(px/2)$ decreases by the two monotonicities above.
+Beyond this range only $x=2$ occurs. Since $1\le K(p)\le\coth p$,
+even the weaker lower bound $\tanh(2\pi/.844-\eta)$ suffices. Its cube is at least
+\[
+ \left(\frac{1-e^{-2u_0}}{1+e^{-2u_0}}\right)^3>.9999977>.999,
+ \qquad u_0=2\pi/.844-.04 .
+\]
+\end{proof}
+@@154:154
+\begin{lemma}[Weighted phase]
+Write $\omega_j$ for each summand's value at $t$ divided by $H(t)$ and
+$\varphi_j$ for its continuous normalized argument, zero at $w=0$.
+Then $\big(\sum\omega_j\varphi_j^2\big)^{1/2}\le1.04w$ on $0\le w\le1.6/\sqrt{3.6}$.
+\end{lemma}
+\begin{proof}
+Consider length $a'+1$ in \eqref{eq:2}.
+In the compact case each bracket argument lies between $0$ and
+$a'\eta w/2$. All angles are nonnegative and less than $\pi/2$.
+After rotation by the negative middle angle, the imaginary part of the
+pair $j,a'-j$ for $j\le a'/2$ is
+$(t^{a'-j}-t^j)\sin((a'/2-j)\eta w)\le0$.
+The three ratios contribute at most
+$3(.70)S(.844)^2w/66<.034w$ by the logarithmic estimate.
+For $H_-$ the shift $(a'-k)\eta w$ and the bracket argument both
+lie in $[0,w]$, so their difference costs at most $w$.
+For $H_+$ the shift is at most $3w/66$, so the difference costs at
+most $w/2$. Adding $.034w$ proves both compact estimates.
+
+At $x=2$ a normalized bracket is the expectation of $e^{iJ\eta w}$
+for a geometric variable of ratio $t$ conditioned on $J\le a'$.
+Removing the larger indices cannot raise its mean. Its distance from
+one is at most $\eta w/(e^{2\eta}-1)\le w/2$ by $|e^{iu}-1|\le |u|$.
+Tangency to this disk gives argument of absolute value at most
+$\arcsin(w/2)\le w\arcsin(.422)/.844<.52w$ by convexity.
+This argument is nonnegative if $pw\le\pi$, $p=(a'+1)\eta$, by summing sines.
+Otherwise put $v=\eta w\le.034$. The argument of $1/(1-z)$ has tangent
+\[
+ \frac{\sin v}{e^{2\eta}-\cos v}
+ \ge\frac{w(1-.034^2/6)}{2e^{.08}+.04(.844)^2/2}>.45w .
+\]
+Its argument is at least $.45w-(.45w)^3/3>.4w$ for $w>0$.
+The numerator $1-z^{a'+1}$ costs at most
+$\arcsin(e^{-2\pi/w})\le2e^{-2\pi/w}<.002w$,
+since $e^{-2\pi/w}/w$ increases for $w<2\pi$.
+
+The preceding ratios contribute at most $.06(1+.422^2)w<.071w$.
+For $H_+$ the shift is at most $.12w$, so the total is at most $.591w$.
+For $H_-$ put $y=(a'-k)\eta$. The argument before those ratios
+has magnitude at most $w\max(y,.52)$. Relative to the first summand the
+weight is at most $e^{-2y}$ since $[k+1]_t\le[a'+1]_t$ and every
+preceding ratio is at most one. The first $y$ is zero. For $y>.52$ the derivative
+of $(y^2-.52^2)e^{-2y}$ is $2e^{-2y}(y-y^2+.52^2)$, changing from
+positive to negative at $y_*=(1+\sqrt{1+4(.52)^2})/2$.
+Thus the squared mean divided by $w^2$ before the ratios is at most
+\[
+ .52^2+3y_*e^{-2y_*}<.590<.68.
+\]
+The weighted triangle inequality now costs at most
+$(\sqrt{.68}+.071)w<1.04w$.
+\end{proof}
+@@160:160
+\begin{lemma}[Central contribution]
+Assuming \eqref{eq:3}, the real part through $w=4$ is at least $.705-.420-.102$.
+\end{lemma}
+\begin{proof}
+@@161:181
+For the lower rectangles of width $.001$, use the right endpoint in
+the positive exponential and the polynomial, the left endpoint in the
+negative term's exponential. For upper rectangles use the right endpoint
+in the increasing $\alpha$ and the left in the Gaussian.
+The three tests in \textnormal{\ttfamily integrate.cpp} give $>.705$, $<.419$
+(through 15) and $<10.05$ respectively. Since $\alpha(4)<18$,
+the omitted part is bounded by $18e^{-72}/(.64\cdot15)<10^{-25}$
+after inserting $u/15\ge1$ in the integrand.
+The logarithmic derivative of $\sqrt V e^{-5.5-.03V}$ is $1/(2V)-.03$,
+so the second bound is $10.05e^{-6}/\sqrt{.06}<.102$.
+\end{proof}
+@@185:213
+\begin{lemma}[Euler factors]
+At $x=2$, $V=2\mathcal S v/\eta$, $-\log|\Phi|=2\mathcal S G/\eta$,
+$|\arg\Phi|=2|\mathcal S J_0|/\eta$, and $V\le R\pi^2/6$.
+\end{lemma}
+\begin{proof}
+The log of an inverse Euler factor is $\sum_{j\ge1} e^{-jp(x-iw)}/j$,
+absolutely convergent with its derivatives at $x=2$. Its second real
+derivative is $p^2 e^{-2p}/(1-e^{-2p})^2=v(p)$.
+Subtracting its imaginary linear term leaves $-J_0$, and taking the log
+modulus relative to angle zero gives $-G$ by the formula for $K(p)$.
+The saddle equation cancels the combined linear term. The two copies
+in $P$ give the factor two. Since $v$ decreases, discarding the subtractions
+and extending both right sums gives
+\[
+ V\le4R\int_0^\infty v(p)\,dp
+ =4R\sum_{j\ge1}j\,\frac{2}{(2j)^3}=R\pi^2/6,
+\]
+using the nonnegative series for $v$ and two integrations by parts.
+\end{proof}
+@@216:216
+\begin{lemma}[Short pairs]
+For $0\le p_{\rm lo}\le p_{\rm up}\le1$, $0\le x\le2$, the variance of a
+pair decreases with tilt and equals $(p_{\rm up}^2-p_{\rm lo}^2)/12$ at zero.
+Per unit variance, the angular loss is at least $.32 w^2$ through $4$,
+at most $.63w^2$ through $.9$, and the absolute centered phase is at most
+$.33w^3$ through $.9$.
+\end{lemma}
+\begin{proof}
+Euler's product $\sinh z/z=\prod_{j\ge1}(1+z^2/(\pi j)^2)$ gives
+the centered logarithm, apart from a constant, as the sum over $j$
+of the integrals from $(p_{\rm lo}/(2\pi j))^2$ to
+$(p_{\rm up}/(2\pi j))^2$ of
+@@219:221
+where $\xi=x-iw$. This is the derivative in $\tau$ of
+$\log(1+\tau\xi^2)$. The real part of the denominator is $\ge1-16/(4\pi^2)>.59$,
+so the integrands and their first three $\xi$ derivatives are uniformly bounded.
+The integration lengths are $O(j^{-2})$, justifying termwise differentiation.
+Set $\rho=\tau x^2$, $\sigma=\tau w^2$,
+$\Delta_0=(1+\rho-\sigma)^2+4\rho\sigma$. Then
+\[
+ \beta_\tau'(\xi)=2\xi/(1+\tau\xi^2)^2,\quad
+ \beta_\tau''(x)=2(1-3\rho)/(1+\rho)^3,\quad
+ \partial_\rho\beta_\tau''(x)=-12(1-\rho)/(1+\rho)^4.
+\]
+At zero the integral sum is $2(p_{\rm up}^2-p_{\rm lo}^2)
+\sum j^{-2}/(4\pi^2)=(p_{\rm up}^2-p_{\rm lo}^2)/12$.
+Multiplying by the conjugate denominator gives real numerator
+$x^2-w^2+\tau(x^2+w^2)^2$ and imaginary numerator $-2xw$.
+Subtracting from the real value at zero angle gives
+@@223:226
+Here $\rho\le.102$, $\sigma\le.406$, and
+\[
+ \frac{\Delta_0}{(1+\rho)^2}
+ =1-\frac{2(1-\rho)}{(1+\rho)^2}\sigma+\frac{\sigma^2}{(1+\rho)^2}
+ \le1-1.47\sigma+\sigma^2
+\]
+because $2(.898)/(1.102)^2>1.47$.
+After subtracting $.64$ times this upper denominator from
+$1-\sigma/.694$ the result is concave, so its minimum is at an endpoint.
+The endpoint values are $.36$ and
+$1-.406/.694-.64(1-1.47(.406)+.406^2)>.05$.
+For $w\le.9$ we have $\sigma<.021$ and the normalized denominator
+is at least $(1-\sigma)^2$, giving an upper ratio $\le1/.979^2<1.26$.
+For the phase, subtract $-2xw/(1+\rho)^2$ from $-2xw/\Delta_0$.
+Using $\Delta_0-(1+\rho)^2=-\sigma(2-2\rho-\sigma)$, division
+in modulus by $w^3\beta_\tau''(x)$ gives
+@@228:230
+Indeed $x\tau\le2/(4\pi^2)$, so the expression is bounded by
+$4(1.102)/(4\pi^2(.979)^2(.694))<.17$. Zero arguments follow by limits.
+Integration preserves the real inequalities and bounds the absolute phase
+by the integral of its upper bound.
+\end{proof}
+For compact parameters there are $m+2k\le n\le R$ pairs before
+doubling, so $V\le 2R/12\le2R$. The lower variance test at $x=2$
+applies throughout by the lemma.
+@@233:251
+\begin{lemma}[Cell enclosures]
+For any index cell and any angular cell the following bounds enclose
+the two quotients used in Table~2.
+\end{lemma}
+\begin{proof}
+@@253:257
+In detail, for $X=pw/2$, $Y=qW/2$ use $s(Y),s(X)$ if $Y\le3.1415926$.
+Otherwise put $d=(Y-X)/2$, $u=|\sin((X+Y)/2)|$ and use
+$\max(0,u-d)/Y$ and $\min(1,(u+d)/X)$, with upper bound 1 at $X=0$.
+This uses $||\sin t|-u|\le d$. At actual arguments $y,z$ the quotient is
+$\log(1+z^2A)/(2z^2)$ with $A=v(y)s(yz/2)^2$.
+Its representation $\tfrac12\int_0^A(1+z^2t)^{-1}dt$ proves both
+endpoint choices, including zero.
+@@258:262
+To see this on the entire half-line, start from $1-\cos t\ge0$.
+Successive integrations from zero first give $t-\sin t\ge0$,
+then $t^2/2-1+\cos t\ge0$, then $t^3/6-t+\sin t\ge0$.
+Two more integrations give $t^5/120-t^3/6+t-\sin t\ge0$,
+and the next two give $t^7/5040-t^5/120+t^3/6-t+\sin t\ge0$.
+Substitute $t=d y z$, multiply by $e^{-2dy}/d$, sum, and divide by
+$z^3$ to obtain the sandwich with the stated extrema of $z$.
+@@263:268
+For details write $s_0=e^{-2p}$ and
+$\sum_{d\ge1} d^l s_0^d=s_0 A_l(s_0)/(1-s_0)^{l+1}$.
+Applying $s_0\,d/ds_0$ gives
+$A_{l+1}=(1+ls_0)A_l+s_0(1-s_0)A_l'$. Starting at $A_0=1$
+the coefficient lists in ascending order are
+\[
+ (1),\ (1,1),\ (1,4,1),\ (1,11,11,1),\
+ (1,26,66,26,1),\ (1,57,302,302,57,1)
+\]
+for $l=1,\ldots,6$. Since $\sqrt v=p\sqrt{s_0}/(1-s_0)$,
+the ratio is $s_0^{1-j/2}A_{j-1}(s_0)/j!$.
+Pairing opposite exponents gives exactly the three displayed formulas.
+Use the smaller endpoint of each increasing hyperbolic factor and
+$v_-$ for a lower bound, the larger endpoint and $v_+$ for an upper
+bound, reversing these choices for negative terms.
+\end{proof}
+@@272:287
+\begin{lemma}[Mesh certificate]
+If the tests of \textnormal{\ttfamily local.cpp} pass, the six rows of estimates
+in Table~2, with the indicated alternative, suffice for \eqref{eq:3}.
+\end{lemma}
+\begin{proof}
+The inequalities for $\eta,c$ follow from $k\ge33$, $R\ge25$,
+$c\ge b$ and $\max(2a,a+b+c)\ge1$. When $B_0=16\nu$ the cap
+does not weaken $\eta\le.04$.
+@@289:289
+The extrema of a step integral over grid endpoints occur among its node
+values since it is linear between nodes. For the middle interval subtract the
+least upper prefix at $a$ from the greatest upper prefix at $2a$.
+For widths over 32 cells one can instead use the bounds $-1/4\le f\le1$.
+Indeed $v\le1/4$, $0\le G/w^2\le v/2$, $G\le\tfrac12\log5<.81$,
+and $0\le J_0/w^3\le T_3\le1/24$. For the last inequality,
+$T_3=p^3\cosh p/(24\sinh^3p)$ decreases since
+$3p\cosh^2p-p\sinh^2p-3\sinh p\cosh p$
+vanishes at zero and has derivative $4\sinh p(p\cosh p-\sinh p)\ge0$.
+A prefix moving right by $d$ loses at most $d/4$. For the middle
+interval the two moving endpoints change its upper estimate by at most
+$2d+d$. These comparisons use the underlying mesh function, so no
+bound on the excess width of a cell enclosure is needed.
+
+For $p\ge16$, writing $z=e^{-2p}$ gives
+\[
+ v=p^2z/(1-z)^2,\quad G\le2z/(1-z)^2,\quad
+ T_3=p^3z(1+z)/(6(1-z)^3).
+\]
+With $z<1.27\cdot10^{-14}$ every test is bounded in modulus by
+$p^3e^{-2p}$. This is decreasing there and at 16 is below $6\cdot10^{-11}$.
+Even a first partial mesh interval costs at most $.04$ times that value.
+The remaining integral is at most $16^3 e^{-32}/(2-3/16)$ by the
+logarithmic derivative. Thus clipping each interval at 16 costs less
+than $10^{-9}$, absorbed five times by $10^{-5}$. The decreasing
+envelope in the code includes a $10^{-9}$ floor for the omitted indices.
+@@293:295
+Here $a+b\le552/\nu$ gives $c\ge1496/\nu$. For mode 5 at
+$.32w^2<.03$ even $G\le w^2/8<.012$ falls short of $5.5/132$.
+For the other angles the short-pair lemma gives the central block loss
+$\ge.32w^2$ times its variance. Multiplication by $2/\eta$ now gives
+\eqref{eq:3} in every case.
+\end{proof}
+@@297:309
+We take $\gamma(0)=0$.
+@@311:311
+\begin{lemma}[Intermediate angles]
+The intermediate tests in \textnormal{\ttfamily proof.cpp} imply \eqref{eq:6} outside
+the small box for $4\le w\le T$, with $T$ specified below.
+\end{lemma}
+\begin{proof}
+@@313:315
+In fact the target derivative is $7.7+1.3\log(1/(66\eta_0))>6.4$
+at the largest allowed mesh and increases as the mesh shrinks.
+For $p\ge12$, $L(p)=\log((1+e^{-2p})/(1-e^{-2p}))\le
+2e^{-2p}/(1-e^{-2p})$. Thus the five omitted tails together cost
+at most $5(2.001)(.04+1/2)e^{-24}<10^{-8}$. This works also for
+an interval whose starting point is clipped.
+@@317:322
+When the numerator is concave and the denominator positive convex,
+subtract the minimum endpoint ratio times the denominator. The result
+is concave with nonnegative endpoints, proving the asserted corner rule.
+At zero one may apply this subtraction with both functions zero.
+There $qW/2\le83(85)/(2\nu)<\pi$. At positive $p$ the code uses
+zero unless the arguments, widened by $10^{-10}$ on each end,
+provably belong to one lobe.
+
+Without $\gamma$ the unsaturated ratio is
+$(W/2)(\sin z/z)(y/\sinh y)$, $z=Wy/2$. Both factors decrease for
+$z\le\pi/2$, and after saturation $1/\sinh y$ decreases.
+With $\gamma$, exponentiating twice the majorant before saturation gives
+$(\sinh y/y)^2+(\sin z/y)^2$. The first derivative divided by $y$ is
+\[
+ \sum_{n\ge2}\frac{(2n-2)2^{2n-1}y^{2n-4}}{(2n)!}
+ \le\frac{2/3}{1-8(\pi/4)^2/30}<1
+\]
+since the successive ratios are $4ny^2/((n-1)(2n+2)(2n+1))$
+and $y\le\pi/4$. For $z\le\pi/2$,
+$-(\sin z/z)'=\int_0^1v\sin(vz)\,dv\ge2z/(3\pi)$ and
+$\sin z/z\ge2/\pi$. Thus the second derivative here, meaning
+$d(\sin z/y)^2/dy$, is at most $-8(W/2)^4y/(3\pi^2)<-y$ for $y>0$.
+After saturation the majorant is $\log(\cosh y/y)$ with derivative
+$\tanh y-1/y<0$ through 1. The two formulas agree at saturation.
+Left rectangles therefore bound the subtractions above. Decreasing
+the start and increasing the length can only raise the bound. For
+$[a,2a]$ include the full range $[a_0/\nu,2A_0/\nu]$.
+Any extra compact integration beyond 1 adds nonnegative terms.
+The prefix lower sums use $\gamma(p)$ since
+$\gamma'(p)=\coth p-1/p\ge0$ by $p\cosh p-\sinh p\ge0$.
+\end{proof}
+@@326:328
+\begin{lemma}[Cosine estimate]
+@@330:338
+\end{lemma}
+\begin{proof}
+For the chord bound the function $\tfrac12\log(1+s/\sinh^2 p)$
+has second derivative $-1/(2(\sinh^2p+s)^2)$ and endpoint values
+$0,L(p)$. Write $L(y)=\log(1+e^{-2y})-\log(1-e^{-2y})
+=2\sum_{d\ {\rm odd},\,d>0}e^{-2dy}/d$.
+For $z>0$ the real part of $1/(e^{z-i\theta}-1)$ equals
+$(\cos\theta-e^{-z})/(2(\cosh z-\cos\theta))$.
+We show this is at most $z/(z^2+\theta^2)$.
+If the numerator is positive then $\theta<\pi/2$.
+Since $\sin u/u$ decreases up to $\pi/4$,
+$1-\cos\theta\ge4\theta^2/\pi^2>.4\theta^2$.
+Consequently $.4\theta^2<1-e^{-z}\le z$. Now
+\begin{align*}
+ (z^2+\theta^2)(\cos\theta-e^{-z})
+ &\le(z^2+\theta^2)(z-.4\theta^2)\\
+ &\le z^3+z\theta^2-.4z^2\theta^2\\
+ &\le z^3+z\theta^2-z\theta^4/12\\
+ &\le2z(\cosh z-\cos\theta).
+\end{align*}
+The third line uses $\theta^2/12<2.5z/12<.4z$.
+The last uses $\cosh z\ge1+z^2/2$ and
+$\cos\theta\le1-\theta^2/2+\theta^4/24$.
+A nonpositive numerator already gives the inequality.
+The geometric series converge absolutely after summation over odd
+$d$, by comparison with $\sum_{d\ge1}e^{-2d\eta}/(1-e^{-2\eta})$.
+With $\theta=w\eta$ and positive odd $d$ throughout, this gives
+\begin{align*}
+ \eta\sum_{j\ge1}L(j\eta)\cos(j\theta)
+ &=2\eta\sum_d\frac1d\Re\frac1{e^{2d\eta-i\theta}-1}\\
+ &\le2\eta\sum_d\frac{2d\eta}{d(4d^2\eta^2+\theta^2)}
+ =\sum_d\frac1{d^2+(w/2)^2}\\
+ &=\frac{\pi}{2w}\tanh(\pi w/4)\le\frac{\pi}{2w}.
+\end{align*}
+Indeed dividing Euler's products for $\sinh(\pi y)$ and
+$2\sinh(\pi y/2)$ gives $\cosh(\pi y/2)=\prod_d(1+y^2/d^2)$.
+Logarithmic differentiation gives
+$\sum_d2y/(d^2+y^2)=(\pi/2)\tanh(\pi y/2)$ by locally uniform convergence.
+\end{proof}
+
+\begin{lemma}[Large-angle boxes]
+The large-angle tests imply \eqref{eq:6} on the stated domains for $w\ge T$.
+\end{lemma}
+\begin{proof}
+@@348:364
+For the cosecant estimate,
+$\sin z\ge z-z^3/6\ge z/(1+z)$ since
+$z(1+z)\le(\pi/2)(1+\pi/2)<6$. Convexity follows by twice
+differentiating the exponential expansion of $L$. Adding the endpoints
+to the trapezoidal upper bound for the integral gives the right-sum
+inequality. The two derivatives of the integral plus endpoint correction
+are $(L(p)-L(\eta)+\eta L'(\eta))/2\le0$ in $\eta$ and
+$L(p)+\eta L'(p)/2$ in $p$. The latter is positive since
+$-L'(p)=4e^{-2p}/(1-e^{-4p})$, $L(p)\ge2e^{-2p}$,
+$1/(e^{4p}-1)\le1/(4p)$ and $\eta+\eta/(4p)<1$.
+Thus each substitution has the claimed direction. The factor $1/2$
+comes from $\sin^2(j\theta/2)=(1-\cos(j\theta))/2$.
+@@366:372
+The first follows by $\sin^2\le1$. For the second, the tangent at $1/2$
+has slope $1/\cosh(2y)$, hence oscillating part
+$-\cos(j\theta)/(2\cosh(2j\eta))$. Each consecutive cosine sum
+has absolute value $\le 1/\sin(\theta/2)$ by summing the geometric series.
+For decreasing weights $d_j=1/(2\cosh(2j\eta))$, writing
+$d_j=d_n+\sum_{l=j}^{n-1}(d_l-d_{l+1})$ on $m_0\le j\le n$
+bounds the weighted sum by $d_{m_0}/\sin(\theta/2)$.
+Multiplication by $\eta$ proves the stated correction.
+Without $\gamma$ both integrands decrease since $\sinh y$ increases.
+With $\gamma$ they become $\log(\cosh y/y)$ and
+$\tfrac12\log(\cosh(2y)/(2y^2))$, with derivatives
+$\tanh y-1/y$ and $\tanh(2y)-1/y$, negative up to 1.
+The first dominates both near zero and is at most
+$-\log y+y^2/2$ by $\tanh y\le y$. Integration on $[0,1/\nu]$
+gives at most $(\log\nu+1.001)/\nu$. Hence the left rectangles and
+enlargements of Section~7.1 are valid. The three initial boxes cover the
+whole domain at 85 and both designated subsets at 40. A subdivision
+whose lower coordinates already meet the stronger cutoff may therefore
+stop at 40. All $80+316$ intermediate slabs and these three large-angle
+trees are tested for each choice of $\epsilon$.
+\end{proof}
+@@376:383
+\begin{lemma}[Central Gaussian in the small box]
+The contribution of $B(2m,m)$ to $U$ is at least $.03ma^2-2.5$.
+\end{lemma}
+\begin{proof}
+For $m=0$ it is zero. Otherwise write $V_B(x)$ for the second
+derivative of the log centered real value with respect to tilt $x$.
+The short-pair variance gives
+\[
+ V_B(0)=\sum_{j=1}^m\frac{(m+j)^2-j^2}{12R^2}
+ =\frac{m^3+m^2(m+1)}{12R^2}=\frac{(2m+1)a^2}{12}.
+\]
+For example, $B(2,1)=1+q$ gives $1/(4R^2)$ at $m=1$.
+The centered real log has derivative zero at zero by symmetry. Thus
+the loss for replacing its value at tilt 2 by the comparison at zero
+is at most $\int_0^2(2-u)V_B(u)\,du\le2V_B(0)\le ma^2/2$.
+When $\epsilon=0$ there is no such cost.
+
+\lead{Case $aw\le2.3$}
+Here $\rho\le(.45/\pi)^2<.021$,
+$\sigma\le(4.6/(2\pi))^2<.537$.
+The real ratio of Section~5 is bounded below by
+$(1-\sigma/.937)/(1-1.87\sigma+\sigma^2)$ since
+$2(.979)/(1.021)^2>1.87$. Subtracting $.64$ times the
+denominator from the numerator gives a concave quadratic with endpoint
+values $.36$ and $1-.537/.937-.64(1-1.87(.537)+.537^2)>.24$.
+The variance ratio is at least $.937/(1.021)^3>.85$.
+For $w\ge4$, the contribution is at least
+\[
+ (.32\cdot16\cdot.85-2)V_B(0)
+ \ge(2.352/6)ma^2=.392ma^2.
+\]
+
+\lead{Case $aw>2.3$}
+Take independent Bernoulli variables $X_j$ with odds
+$u_j=e^{-2(j-(2m-1)/2)/R}$ for $0\le j<2m$.
+Write $C_0=\sum X_j$, $Y_0=\sum jX_j$, $q_0=e^{-2/R}$.
+For $q=q_0e^{i\theta}$ the finite binomial identity gives
+\[
+ [v^m]\prod_{j=0}^{2m-1}(1+vq^j)=q^{m(m-1)/2}B(2m,m)(q).
+\]
+Indeed choosing the last factor or omitting it gives the recurrence
+$B(n,m)=B(n-1,m)+q^{n-m}B(n-1,m-1)$ after division by
+$q^{m(m-1)/2}$, with the same initial value one.
+Conditioning on $C_0=m$ cancels the common odds multiplier.
+Dividing this coefficient by its value at $q_0$ shows that
+$|\mathbb E(e^{i\theta Y_0}\mid C_0=m)|$ equals the normalized
+angular modulus. Opposite odds are reciprocal, so paired count
+polynomials are proportional to $1+(u_j+u_j^{-1})q+q^2$.
+Their product is symmetric unimodal by the centered strings in Appendix~A.
+The count has mean $m$ and variance at most $2m/4$ by independence.
+Chebyshev puts at least $3/4$ of the probability within $\sqrt{2m}$
+of $m$, so its maximum is at least
+$.75/(2\sqrt{2m}+1)>1/(6\sqrt m)$.
+
+Since $|(j-(2m-1)/2)/R|\le a<.225$, each Bernoulli variance
+is at least $1/(4\cosh^2(.225))>.23$.
+For success probability $p_j$,
+$|1-p_j+p_je^{it}|^2=1-4p_j(1-p_j)\sin^2(t/2)$.
+Using $1-y\le e^{-y}$ in each factor and Fourier inversion gives
+\begin{align*}
+ |\mathbb E(e^{i\theta Y_0}\mathbf1_{C_0=m})|
+ &=\left|\frac1{2\pi}\int_{-\pi}^{\pi}e^{-imv}
+ \prod_j(1-p_j+p_je^{i(v+j\theta)})\,dv\right|\\
+ &\le\sup_v\exp\left(-.46\sum_j\sin^2((v+j\theta)/2)\right)\\
+ &\le\exp\{- .23(2m-1/\sin(\theta/2))\}.
+\end{align*}
+The integral kills every nonzero integer frequency. In the last step,
+twice the sine-square sum equals $2m-\Re(e^{iv}\sum_j e^{ij\theta})$,
+and the geometric sum has modulus at most $1/\sin(\theta/2)$.
+By $\sin(\theta/2)\ge\theta/\pi$ and $m\theta=aw>2.3$,
+its reciprocal bound is at most $\pi m/2.3$.
+Divide by the central probability and take negative logarithms.
+After deducting the real cost and $.03ma^2$ the result is at least
+\[
+ \big(.23(2-\pi/2.3)-.53(.225)^2\big)m-\log(6\sqrt m)
+ \ge .119m-\tfrac12\log m-\log 6.
+\]
+The derivative $.119-1/(2m)$ changes from negative to positive
+at $m=1/.238$. The minimum over all positive real $m$ is therefore
+$\tfrac12+\tfrac12\log(.238)-\log6>-2.02>-2.5$.
+\end{proof}
+\begin{lemma}[Remaining pairs in the small box]
+The central bound together with the two remaining blocks gives \eqref{eq:8}.
+\end{lemma}
+\begin{proof}
+Since $2a<1$, $a+b+c\ge1$, giving $c> .73$ and $a+c>.955$.
+The compact numerator costs decrease up to 1 as shown in Section~7.1.
+The noncompact costs are bounded by decreasing $L$ and
+$L(y)\le\log(\cosh y/y)$ at the two lower endpoints.
+@@394:395
+More explicitly, the two lower bounds for $G$ are
+$\tfrac12\log(1+(\sin(.54)/\sinh(.27))^2)>.756$ and
+$\tfrac12\log(1+(\sin(.2025)/\sinh(.045))^2)>1.52$.
+The former uses $9(.27)/2<\pi/2$. The latter uses
+$(85+9)(.045)/2<\pi$, so the sine cannot drop below its value at
+the lower angle. Both give at least $.45$ after subtracting $1.02$.
+For $w\ge85$ put $z=wb=k'\theta$. If $z\le\pi$, use
+$\sin(j\theta/2)\ge j\theta/\pi$ and
+$\gamma(b)\le\log(\sinh(.045)/.045)<.001$.
+Then each first denominator term is at least
+$\log(w/\pi)-.001\ge\log(85/\pi)-.001+\log(w/85)$.
+This exceeds $1.47+.32\log(w/85)$.
+Otherwise $L(p)\ge\log(1/p)$ since $\tanh p\le p$, so the chord gives
+@@398:400
+For $s\ge1$, geometric summation gives
+\[
+ A_s=\sum_{j=1}^s\sin^2(j\theta/2)
+ =s/2+1/4-\frac{\sin((s+1/2)\theta)}{4\sin(\theta/2)}
+ \ge(s-1/\theta)/2
+\]
+by the cosecant bound. If $\pi<z\le2\pi$, then
+$\sin(z+\theta/2)\le\sin(\theta/2)$ since the sine is nonpositive
+up to $2\pi$ and increases from there through $2\pi+\theta/2$.
+Thus $A_{k'}/k'\ge1/2$. For $z>2\pi$ the general lower bound gives
+$A_{k'}/k'\ge(1-1/(2\pi))/2>.42$.
+Writing $e_0=1/k'+1/z\le1/32+1/(2\pi)<.191$, the logarithmic part
+of the average in this last case is
+\[
+ \frac1{k'}\int_1^{k'} A_{\lfloor y\rfloor}\frac{dy}{y}
+ \ge\frac1{2k'}\int_{k'e_0}^{k'}(y-k'e_0)\frac{dy}{y}
+ =\frac{1-e_0+e_0\log e_0}{2}>.24,
+\]
+since the expression decreases to its value at $.191$ on this range.
+As $\log(1/b)>3.10+\log(.045/b)$, the constant parts are at least
+$.5(3.10)=1.55$ and $.42(3.10)+.24=1.542$.
+Both exceed $1.47$ and the logarithmic slopes exceed $.32$.
+Subtract $1.02$, sum over $k'$ pairs and add the central estimate.
+\end{proof}
+@@404:406
+\begin{lemma}[Radial segment]
+The centered modulus of each factor on the radial segment is bounded
+by its value at the inner endpoint.
+\end{lemma}
+\begin{proof}
+There is no segment when $x=2$. In the compact case
+$\Re\log(1+\tau(y-4i)^2)=\tfrac12\log((1+\tau(y^2+16))^2-64\tau)$.
+Taking the $\tau$ derivative gives $\Re\beta_\tau$. The log argument
+is positive since $1-16\tau>0$, so the two derivatives commute.
+@@409:412
+Writing $L_0=y^2+16$ and $B_0'=(1+\tau L_0)^2-64\tau$
+for this positive denominator, the quotient rule after removing $2y$
+gives numerator
+\[
+ (1+2\tau L_0)B_0'-\tau(1+\tau L_0)(2L_0(1+\tau L_0)-64)
+ =1+2\tau L_0+\tau^2L_0(L_0-64).
+\]
+This is at least $1-20\cdot64/(4\pi^2)^2>0$ since $16\le L_0\le20$.
+Integrating over the ordered pair intervals and summing as in Section~5
+gives the claim, hence the endpoint bounds apply at $w=4$.
+\end{proof}
+\begin{lemma}[Normalization]
+The normalized modulus on the outer path is at most a nonnegative
+weighted sum of at most three factors $e^{-2U}$ with total weight below $16R$.
+\end{lemma}
+\begin{proof}
+@@415:421
+Indeed $\deg Q=2d-4$, so its half degree is $d-2$, and
+$Q(t)/P(t)=E(t)\le1$ since each individual ratio is at most one.
+The first summand of either $H(t)$ is $1/[k+1]_t$.
+Dividing the weight bound by $R$ gives at most
+$(1/2+1/66)e(1+e^{4/66})<2.90$ in the compact case
+and $2(1+1/25)e^2<15.38$ otherwise.
+@@423:427
+Here each exponent shift in \eqref{eq:2} is nonnegative.
+In a preceding ratio the numerator modulus is at most $1+e^{-2}$,
+and $1/(1-e^{-u})=1+1/(e^u-1)\le1+1/u$ for $u>0$.
+The displayed bound divided by $R$ is at most
+$8(.54)(1+.136)^3/(1-.136)^4<11.4$.
+\end{proof}
+\begin{lemma}[Outer integral]
+The absolute contribution after $w=4$ is less than $.060$.
+\end{lemma}
+\begin{proof}
+@@429:433
+Indeed $(\pi+2/R)R^{-.1}$ decreases and the displayed bound is
+between $.04329$ and $.04330$ at $R=25$.
+For a term in \eqref{eq:8} let $j=k'$ be its reflected position.
+Then $k\le j+1$, $j\ge32$, $j/R\le.045$,
+so $R\ge32/.045$ and $k/R\le.045+1/R$.
+The preceding total weight is at most
+$2(j+2)e^{.09+6/R}<2e^2(j+2)$.
+For the original $P$, the central variance contributes at most
+$2 V_B(0)=(2m+1)a^2/6\le ma^2$ for $m\ge1$ and zero for $m=0$.
+Each of the $2k$ other pairs before doubling contributes at most
+$1/4$ by $v\le1/4$ or by the short-pair bound $1/12$.
+Thus $V\le k+ma^2$. For $u=ma^2$, the logarithmic derivative of
+$\sqrt{j+1+u}\,e^{-.06u}$ is at most $1/66-.06<0$.
+This bounds $\sqrt V e^{-.06ma^2}$ by $\sqrt{j+1}$.
+The integrated power from 85 on is bounded by
+@@435:437
+In fact with $s=.64j$ the inverse power of a minimum is at most the
+sum of the two inverse powers. Integrating $(w/85)^{-s}$ to infinity gives
+$85/(s-1)<5$, and
+$\pi R(.045R/j)^{-s}\le\pi j/.045<70j$ because $s>1$.
+Adding the interval through 85 and the radial segment costs at most 87.
+Allowing three such terms gives
+@@439:441
+since the logarithmic derivative is at most
+$1/34+1/66+1/32-.9<0$ and substitution at $32$ gives $<.00106$.
+Thus the two bounds total less than $.047<.060$.
+\end{proof}
+Combining the last lemma with Section~4 gives the lower margin
+$.705-.420-.102-.060=.123$ in Table~1, completing the proof
+subject to Appendix~A and the finite verifications below.
+
+\section{Numerical conventions and verification}
+\subsection{Enclosures with FLINT}
+The programs use real Arb balls in FLINT 3 via \textnormal{\ttfamily ball.hpp}.
+All quantities in the numerical tests are real. No complex evaluations
+are required after taking moduli and real or imaginary parts analytically.
+The working precision is 64 bits. Each rational input starts from integers
+via \textnormal{\ttfamily arb\_set\_si} and division, including angular endpoints $j/40$.
+The cells themselves are bounded by the endpoint inequalities in Sections~4--7.
+Arb encloses each subsequent arithmetic operation, sine, hyperbolic function,
+logarithm, exponential and square root. Its minimum and maximum operations
+enclose extrema even with overlapping operands. Inclusion propagates
+through sums and differences by induction over the expression and prefix tables.
+
+The local sliding extrema split each window of length $H_*+1$ into
+a suffix and a prefix of adjacent blocks of that length. For an aligned
+window the two pieces are identical, which leaves an extremum unchanged.
+Angle bands can be processed independently. The only shared numerical
+outputs of these workers are integer visit totals.
+An unresolved sine-lobe test uses zero as the lower bound.
+A box passes only when \textnormal{\ttfamily arb\_gt} proves the margin exceeds
+$10^{-5}$. Otherwise the longer side is bisected, choosing the second
+on ties. At unit width in both directions a failed comparison terminates
+the computation unsuccessfully. The fixed small-box and integral tests
+also fail on uncertainty. Elapsed times never enter a comparison.
+@@457:457
+The command \textnormal{\ttfamily sh run.sh} builds and runs all four programs.
+Visits in Table~\ref{record} are cumulative within a program, excluding
+boxes skipped before testing. The integer tests are simultaneous in $m$.
+%%TABLE%%
+@@485:494
+The smallest rows in (b) can also be disposed of by the central-position
+observation of Appendix~A. The range describes the contour branch
+before that optional shortcut.
+\lead{Scope of the checks}
+The archived binary64 source and output in \textnormal{\ttfamily audit/binary64}
+give a comparison using the original numerical routines. They carry
+no weight in the enclosure proof. The additional scalar and variance
+checks in \textnormal{\ttfamily audit/constants.py} are regression tests.
+\lead{Choice of constants}
+The cutoff 32 sets $h\le64$, leaving first possible degree
+$65m+\lceil65^2/2\rceil=65m+2113$.
+Taking $1056=\lfloor2113/2\rfloor$ permits the shift by $k$
+in Section~2 and keeps $R>25$ when tilt controls the scale.
+The other cap on $R$ puts every scaled length in $[0,1]$.
+The choice $x=2$ trades exponential decay against the compact
+product's constraint $\tau x^2\le1/\pi^2$.
+
+The coefficients $.32,.63$ halve the two real ratios $.64,1.26$.
+The phase allowance $.33$ and those two rates must work also
+in the noncompact tests. The fallback $5.5+.03V$ replaces the
+quadratic loss where oscillations make it too strong and keeps
+the second integrated term below $.102$.
+The thresholds $460/\nu,92/\nu$ separate lower arguments below
+$.27$ from upper arguments above $.73$. The list $\mathcal H$
+rounds mesh widths upward to reuse tables while retaining finer
+bounds near zero. The two thresholds $550/\nu,245/\nu$ identify
+subdomains where the large-angle test already works at 40,
+saving intermediate tests up to the general cutoff 85. Both cutoffs
+balance the $1/T$ errors against the number of slabs.
+The general outer bound uses about $.0433$ of $.045$ at $R=25$.
+The final certified allowance leaves $.123$ of the $.705$ initial bound.
+@@499:683
+%%EXTRA%%
+@@685:713

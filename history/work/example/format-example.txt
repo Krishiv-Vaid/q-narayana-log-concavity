@@ -1,0 +1,916 @@
+% Coefficientwise log-concavity of the q-m-Narayana numbers
+% Krishiv Vaid
+%
+% Compile with pdfLaTeX (twice, so that cross-references resolve).
+% No external figures or .bib file are needed.
+%
+% Items marked TODO need your input before submission.
+
+\documentclass[11pt]{amsart}
+
+\usepackage[margin=1.15in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{booktabs}
+\usepackage{microtype}
+\usepackage{tikz}
+\setlength{\emergencystretch}{3em}
+\usepackage[colorlinks,linkcolor=blue!50!black,citecolor=green!40!black,urlcolor=blue!50!black]{hyperref}
+
+\hypersetup{
+  pdftitle={Coefficientwise log-concavity of the q-m-Narayana numbers},
+  pdfauthor={Krishiv Vaid},
+  pdfkeywords={Gaussian binomial coefficients, q-super Catalan numbers, q-log-concavity, computer-assisted proof}
+}
+
+% ---------------------------------------------------------------
+% Theorem environments
+% ---------------------------------------------------------------
+\theoremstyle{plain}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{conjecture}[theorem]{Conjecture}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+% ---------------------------------------------------------------
+% Macros
+% ---------------------------------------------------------------
+\newcommand{\qbin}[2]{\genfrac{[}{]}{0pt}{}{#1}{#2}_{\!q}}
+\newcommand{\ii}{\mathrm i}
+\newcommand{\dd}{\mathop{}\!\mathrm{d}}
+\newcommand{\filename}[1]{\texttt{#1}}
+% Fixed equation tags, kept so that the numbering matches the code comments.
+\newcommand{\lab}[1]{\tag{#1}\label{eq:#1}}
+\newcommand{\Eref}[1]{\eqref{eq:#1}}
+% Run-in paragraph headings
+\newcommand{\lead}[1]{\par\smallskip\noindent\textit{#1.}\enspace\ignorespaces}
+
+\begin{document}
+
+\title[Log-concavity of the $q$-$m$-Narayana numbers]%
+{Coefficientwise log-concavity of the $q$-$m$-Narayana numbers}
+
+\author{Krishiv Vaid}
+\address{TODO: Department, University, City, Country}
+\email{TODO: your.email@university.edu}
+
+\date{\today}
+
+\subjclass[2020]{Primary 05A20; Secondary 05A10, 05A30, 30E20, 65G30}
+\keywords{Gaussian binomial coefficients, $q$-super Catalan numbers, $q$-Narayana numbers, $q$-log-concavity, saddle-point method, computer-assisted proof}
+
+\begin{abstract}
+We give a computer-assisted proof of a conjecture of Rodelet--Causse and Tevlin: for fixed $n$ and $m$, the $q$-$m$-Narayana numbers $N^{(m)}_{n,k}(q)$ form a coefficientwise log-concave sequence in $k$. An expansion in $q$-super Catalan polynomials, together with Qin's unimodality theorem, reduces the first $32$ positions from either end of each row to finite exact comparisons that hold for all row lengths and all $m$. The same expansion controls the low-degree coefficients at every position. For the remaining coefficients we apply Cauchy's formula on a contour whose radius matches the mean of an associated probability distribution, and we bound the integral on a deformed contour. After normalization the estimates leave a positive margin of at least $0.123$. We give the interval bounds, the floating-point error budget and the integer certificates used in the finite verifications.
+\end{abstract}
+
+\maketitle
+
+% ===============================================================
+\section{Introduction}\label{sec:intro}
+% ===============================================================
+
+\subsection{Notation and statement}
+
+For an indeterminate $q$, write
+\[
+ [j]=\frac{1-q^j}{1-q},\qquad f(j)=[j]!=\prod_{v=1}^{j}[v],\qquad
+ B(j,i)=\qbin{j}{i}=\frac{f(j)}{f(i)f(j-i)}.
+\]
+We take $f(0)=1$ and $B(j,i)=0$ outside $0\le i\le j$. For polynomials $A,B$ we write $A\succeq B$ if $A-B$ has nonnegative coefficients. Fix integers $0\le m\le n$, let $r=n-m$, and define the $q$-$m$-Narayana numbers
+\[
+ N_k=N^{(m)}_{n,k}(q)=
+ \frac{B(2m,m)}{B(n,m)}\,B(n,k)\,B(n,k+m)
+ \qquad (0\le k\le r).
+\]
+Rodelet--Causse and Tevlin~\cite{RCT} introduced these polynomials as a refinement of the $q$-super Catalan numbers. Based on computer experiments, they conjectured that each row is $q$-log-concave~\cite[Conjecture~2]{RCT}. Our main result confirms this conjecture.
+
+\begin{theorem}[Main theorem]\label{thm:main}
+For all integers $0\le m\le n$ and every $1\le k<r=n-m$,
+\[
+ D_k=N_k^2-N_{k-1}N_{k+1}\ \in\ \mathbb Z_{\ge0}[q].
+\]
+\end{theorem}
+
+In terms of coefficients, write $n_{k,j}=[q^j]N_k$. Then for each degree $s$ the theorem compares two convolutions:
+\[
+ \sum_{j=0}^{s} n_{k,j}\,n_{k,s-j}
+ \ \ge\ \sum_{j=0}^{s}n_{k-1,j}\,n_{k+1,s-j}.
+\]
+This is the usual coefficientwise notion of $q$-log-concavity. Since each $N_k$ has constant term $1$, we have $D_k(0)=0$, and summing over $s$ recovers ordinary log-concavity of the specialization at $q=1$.
+
+\subsection{Background}
+
+Log-concave and unimodal sequences are ubiquitous in combinatorics; see the survey of Stanley~\cite{Stanley}. For sequences of polynomials the natural analogue is coefficientwise $q$-log-concavity. Butler~\cite{Butler} and Krattenthaler~\cite{Krattenthaler} proved that the Gaussian binomial coefficients are $q$-log-concave, and Sagan~\cite{Sagan} gave inductive proofs for several related families. Chen, Wang and Yang~\cite{CWY} proved the strong $q$-log-concavity of the $q$-Narayana numbers using Schur positivity.
+
+The super Catalan numbers $(2m)!(2n)!/(m!\,n!\,(m+n)!)$ were studied by Gessel~\cite{Gessel}. Their $q$-analogues have been studied by Warnaar and Zudilin~\cite{WZ} and Allen and Gheorghiciuc~\cite{AG}, among others. Rodelet--Causse and Tevlin~\cite{RCT} developed combinatorial identities for the $q$-super Catalan numbers and their Narayana refinements $N^{(m)}_{n,k}(q)$. Tevlin~\cite{Tevlin} subsequently proved that the rows of $q$-$m$-Narayana numbers are symmetric and coefficientwise $q$-unimodal, and Qin~\cite{Qin} proved that the $q$-super Catalan polynomials are unimodal.
+
+\subsection{Method}
+
+The proof has an algebraic part and an analytic part.
+
+\emph{Algebraic part.} We use the expansion of $N_k$ in $q$-super Catalan polynomials from~\cite{RCT}, together with Qin's unimodality theorem~\cite[Theorem~1.1]{Qin}. This reduces $D_k\succeq0$ for $\min(k,r-k)\le 32$ to a finite family of polynomial inequalities. Each inequality is valid simultaneously for all $m$ and all row lengths, and we certify each one by exact integer computation. The same argument shows that all coefficients of $D_k$ below degree $65m+2113$ are nonnegative (Lemma~\ref{lem:boundary}).
+
+\emph{Analytic part.} For the remaining coefficients we write $D_k$ as $N_k^2$ times an explicit rational multiplier. We extract coefficients by Cauchy's formula on a circle whose radius matches the mean of the coefficient distribution of $N_k^2$. The contour is deformed to a smaller circle away from the positive real axis. Near the positive axis, short Gaussian-type estimates control the integrand. Away from it, the integrand is exponentially small on the inner circle. These estimates reduce to inequalities for explicit one-variable functions over a compact parameter domain. We verify them by deterministic subdivision with rigorous cell bounds.
+
+The use of a tilted contour and a positive expansion to estimate complex moduli was motivated by Qin's proof for the $q$-super Catalan polynomials~\cite{Qin}. For general background on computer-assisted proofs by validated numerics, see Tucker~\cite{Tucker}.
+
+\begin{remark}[Verification status]
+This paper presents a proposed computer-assisted proof. All computations have been rerun independently, but the mathematical argument and its numerical certificates have not yet been refereed or formally verified.
+\end{remark}
+
+\subsection{Organization}
+
+Section~\ref{sec:reduction} reduces the theorem to the interior coefficients. Section~\ref{sec:contour} sets up the contour integral and states the required bounds~\Eref{3}. Section~\ref{sec:central} estimates the central part of the integral. Sections~\ref{sec:short}--\ref{sec:outer} establish the local and outer estimates, and Section~\ref{sec:transfer} transfers them to the contour. Section~\ref{sec:checks} describes the arithmetic conventions and how to reproduce the computations. Appendix~\ref{app} proves the boundary lemma.
+
+% ===============================================================
+\section{Reduction to the interior coefficients}\label{sec:reduction}
+% ===============================================================
+
+Let $\ell=r-k$. By symmetry it suffices to treat $k\le\ell$. Our starting point is the following statement about an unbounded family of rows, proved in Appendix~\ref{app}.
+
+\begin{lemma}[Boundary lemma]\label{lem:boundary}
+If $\min(k,\ell)\le32$, then $D_k\succeq0$. For arbitrary $k,\ell$, all coefficients of $D_k$ in degrees below $65m+2113$ are nonnegative.
+\end{lemma}
+
+Henceforth $k\ge33$. Set $P=N_k^2$, $Q=N_{k-1}N_{k+1}$ and $d=m^2+2k\ell$. The polynomials $P,Q$ are palindromic of degrees $2d$ and $2d-4$. Consider the ordered list $\mathcal A=(k,\ell,m+k,m+\ell)$, keeping repeated entries. Cancellation gives
+\begin{equation}
+ N_k=B(2m,m)\prod_{j=1}^k\frac{[\ell+j][m+\ell+j]}{[j][m+j]},
+ \qquad E=\frac QP=\prod_{a\in\mathcal A}\frac{[a]}{[a+1]} .
+ \lab{1}
+\end{equation}
+We test $F_-=q^{-k}D_k$ for the lower half of $D_k$ and $F_+=q^{2d}D_k(1/q)$ for the upper half. Here $[q^s]F_+=[q^{2d-s}]D_k$ and $[q^s]F_-=[q^{s+k}]D_k$. Both have the form $F=PH$. For an entry $a$ of $\mathcal A$, let $j(a)$ be the number of entries of $\mathcal A$ preceding it, and write $b\prec a$ for the entries preceding $a$. Telescoping gives
+\begin{equation}
+\begin{aligned}
+ H_- &= q^{-k}(1-E)=\sum_{a\in\mathcal A}\frac{q^{a-k}}{[a+1]}\prod_{b\prec a}\frac{[b]}{[b+1]},\\
+ H_+ &= 1-q^4E=\sum_{a\in\mathcal A}\frac{q^{j(a)}}{[a+1]}\prod_{b\prec a}\frac{[b]}{[b+1]} .
+\end{aligned}
+\lab{2}
+\end{equation}
+
+\lead{Removing the low degrees}
+Equation~\Eref{2} shows that $D_k$ vanishes below degree $k$. It suffices to test $[q^s]F$ for $1056\le s\le d$. Indeed, if $s<1056$ and $k\le1056$, then $s+k<2113$, and Lemma~\ref{lem:boundary} applies. If $s<1056<k$, then modulo $q^{s+1}$,
+\[
+ H_-=(1-q)(1+q^{\ell-k})(1+q^m),\qquad
+ \frac{N_k}{B(2m,m)}
+ =\prod_{j=1}^k\frac{1}{(1-q^j)(1-q^{m+j})}.
+\]
+The factor $1-q$ cancels the denominator at $j=1$, leaving a product with nonnegative coefficients. For the other half use $F_+=(1-q^4)P+q^4D_k$. Each shifted summand of~\Eref{A1} is symmetric unimodal with center $(m^2+k\ell+ni)/2$, so $P$ is nondecreasing through degree $m^2+k\ell\ge1089$.
+
+\lead{Choice of radius}
+Choose $t=e^{-\lambda}$, $\lambda\ge0$, so that $tP'(t)/P(t)=s$. The mean of the distribution with weights $[q^j]P\,t^j$ increases continuously from $0$ to $d$ as $t$ increases to $1$, since its derivative in $\log t$ is the variance. The denominator exponents of $N_k$ form the two initial intervals through $k$ and $m+k$. For $\lambda>0$, decreasing integral comparison gives
+\[
+ s\le4\sum_{j\ge1}\frac{j}{e^{j\lambda}-1}\le\frac{2\pi^2}{3\lambda^2}.
+\]
+
+% ===============================================================
+\section{The contour and the required bounds}\label{sec:contour}
+% ===============================================================
+
+Set $2/0=\infty$. The preceding bound gives $2/\lambda\ge\sqrt{6\cdot1056}/\pi>25$. Together with $n\ge66$ this gives $R\ge25$ for the scale defined by
+\[
+ R=\min\{\max(2m,n),2/\lambda\},\quad x=R\lambda,\quad h=1/R,
+ \qquad(a,b,c)=\tfrac1R(m,k,\ell).
+\]
+Thus $0\le x\le2$, $c\ge b$ and $\max(2a,a+b+c)\ge1$. We call the case $R=\max(2m,n)$ the \emph{compact case}. Then $R\ge66$, and all the indices in~\Eref{1} after division by $R$ are at most $1$. Otherwise $x=2$.
+
+For $z=t e^{\ii w/R}$ define
+\[
+ V=\frac1{R^2}\left(t\frac{d}{dt}\right)^2\log P(t),\qquad
+ u=w\sqrt V,\qquad
+ \Phi(w)=e^{-\ii sw/R}\frac{P(z)}{P(t)} .
+\]
+The choice of radius cancels the linear phase at $w=0$. We use the continuous argument starting at zero on $0\le w\le4$. Here the factors in~\Eref{1} have no zeros or poles, using removable values at $z=1$. Indeed $t<1$ suffices, and if $t=1$ the scaled indices are at most $1$ and $4<2\pi$. Sections~\ref{sec:short} and~\ref{sec:local} establish the following bounds:
+\begin{equation}
+\begin{aligned}
+ &3.6\le V\le 2R,\\
+ &|\Phi(w)|\le\exp(-\min(.32Vw^2,\,5.5+.03V)) &&(0\le w\le4),\\
+ &|\Phi(w)|\ge e^{-.63Vw^2},\qquad
+ |\arg \Phi(w)|\le .33 Vw^3 &&(0\le w\le .9).
+\end{aligned}
+\lab{3}
+\end{equation}
+
+\lead{Cauchy inversion}
+On the upper half of the contour, travel on the circle of radius $t$ to $w=4$, continue radially to radius $e^{-2/R}$, and then follow that circle to angle $\pi$. Complete the contour by conjugation. The radial segment has length zero unless the parameters are compact; see Figure~\ref{fig:contour}.
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[x=1cm,y=1cm,>=stealth]
+\draw[gray,thin,->] (-.35,0)--(10.55,0) node[right] {$w$};
+\draw[gray,thin,->] (0,-.25)--(0,2.45) node[above] {$X$};
+\draw[gray,dashed] (0,2)--(3.85,2) (3.85,0)--(3.85,.58) (9.85,0)--(9.85,2);
+\draw[line width=1.1pt] (0,.58)--(3.85,.58);
+\draw[line width=1.1pt,->] (0,.58)--(2.15,.58);
+\draw[line width=1.1pt] (3.85,.58)--(3.85,2)--(9.85,2);
+\draw[line width=1.1pt,->] (3.85,.58)--(3.85,1.45);
+\draw[line width=1.1pt,->] (3.85,2)--(7.1,2);
+\foreach \xx/\yy in {0/.58,3.85/.58,3.85/2,9.85/2}{\fill (\xx,\yy) circle(1.5pt);}
+\node[below] at (0,0) {$0$};\node[below] at (3.85,0) {$4$};\node[below] at (9.85,0) {$\pi R$};
+\node[left] at (0,.58){$x$};\node[left] at (0,2){$2$};
+\node[above,font=\small] at (1.9,.67){central arc};
+\node[right,font=\small] at (3.98,1.23){radial segment};
+\node[above,font=\small] at (7,2.05){outer arc};
+\end{tikzpicture}
+\caption{The upper path $\Gamma^+$ in logarithmic coordinates $z=e^{(-X+\ii w)/R}$, drawn schematically.}
+\label{fig:contour}
+\end{figure}
+
+Write $\Gamma^+$ for this path. Since $F(t)>0$ by~\Eref{2}, it suffices to prove
+\[
+ \frac{\pi R\sqrt V}{F(t)t^{-s}}[q^s]F
+ =\Re\int_{\Gamma^+}\frac{F(z)z^{-s}}{F(t)t^{-s}}\,
+ \frac{R\sqrt V}{\ii z}\,\dd z>0.
+\]
+On the circular arcs the scaled differential is $\dd u$. Section~\ref{sec:transfer} bounds the absolute contribution after $w=4$ by $0.060$.
+
+% ===============================================================
+\section{The multiplier and the central integral}\label{sec:central}
+% ===============================================================
+
+At $z=te^{\ii w/R}$ divide each summand in~\Eref{2} by its value at $t$. Their weighted mean, using the normalized positive weights at $t$, is $H(z)/H(t)$. Write $S(w)=(w/2)/\sin(w/2)$, with $S(0)=1$. For $0\le w\le4$, each normalized summand has modulus bounded by
+\begin{equation}
+A(w)=\max\Bigl\{1.18\, S(w)e^{.032 w S(w)^2},\
+ \sqrt{1+w^2/4}\,e^{.06w(1+w^2/4)}\Bigr\}.
+\lab{4}
+\end{equation}
+
+\subsection{Amplitude of a summand}
+
+The normalized inverse of a bracket of length $pR$ has modulus at most $\sqrt{1+w^2/4}$ at $x=2$, using $|1-z|/(1-t)\le\sqrt{1+w^2/4}$ and $|1-z^{pR}|\ge1-t^{pR}$. In the compact case use
+$\sinh(xp/2)/(xp/2)\le\sinh(1)<1.18$ and $\sin(wp/2)/(wp/2)\ge1/S(w)$ in the squared modulus formula
+\[ |1-e^{-p(x-\ii w)}|^2=4e^{-px}\bigl(\sinh^2(px/2)+\sin^2(pw/2)\bigr). \]
+
+For consecutive bracket ratios, the modulus of the continuous logarithm of the normalized ratio is bounded by $hw$ times the supremum of $|J'|$, where $J(y)=y/(e^y-1)$, along $y=p(x-\ii w')$ for intermediate $p$ and $0\le w'\le w$. This follows by differentiating the logarithm first in $p$, then in $w'$. The derivative numerator is $-y^2\int_0^1 v e^{vy}\,dv$. For real $y\ge0$, $|J'(y)|\le1/2$ by $\sinh y\ge y$. Comparison with this real bound yields $\frac12(1+w^2/4)$ at $x=2$ and $.70\, S(w)^2$ in the compact case, by the same squared modulus formula. Limits apply at zero. There are at most three preceding ratios, which proves~\Eref{4}.
+
+For $0\le w\le1.6/\sqrt{3.6}<.844$, each modulus lies in $[.999,1.2]$. For the upper bound, in the compact case the inverse bracket is at most $\sec(w/2)$ by projection, and at $x=2$ we use the second expression in~\Eref{4}. For the lower bound, the inverse is at least $1$. Normalized consecutive ratios have modulus at least $1$ while the larger length $pR$ satisfies $pw\le2\pi$, since $|\sin(pw/2)|/\sinh(px/2)$ decreases up to that point. Beyond it $x=2$, and each ratio is at least $\tanh(2\pi/.844-h)$ by the same modulus formula, which suffices even after cubing.
+
+\subsection{Phase of a summand}
+
+For $0\le w\le1.6/\sqrt{3.6}$, the weighted root mean square of the arguments of the normalized summands is at most $1.04w$. To verify this, note first that in the compact case the argument of a bracket of length $a'+1$ lies between $0$ and $a'w/(2R)$ by pairing the decreasing weights. The shift of $H_-$ thus gives absolute argument at most $w$ before the preceding ratios, whose contribution is at most $3(.70)S(.844)^2w/66<.034w$. The shift of $H_+$ is at most $3hw$.
+
+At $x=2$ the bracket normalized at $t$ is within $w/2$ of $1$, by the mean of a truncated geometric variable. Its argument is nonnegative and at most $.52w$ in absolute value. The sign is immediate up to $pw=\pi$ by summing sines. Beyond that, the argument of $1/(1-z)$ is at least $.4w$ by the arctangent formula (using $h\le.04$), whereas the numerator has argument at most $\arcsin(e^{-2\pi/w})$.
+
+At $x=2$ the preceding ratios contribute at most $.071w$. For $H_+$ this suffices since $3h\le.12$. For $H_-$ write $d'=(a'-k)/R$. Before the preceding ratios, the absolute argument is at most $\max(d',.52)w$. Each weight relative to the first is at most $e^{-2d'}$, so the squared mean divided by $w^2$ is bounded by
+\[ .52^2+3\sup_{y\ge0}(y^2-.52^2)_+e^{-2y}<.68 . \]
+Adding $.071$ to the square root gives the claimed estimate.
+
+\subsection{A positive margin for the integral}
+
+The argument of the product is the sum of the centered phase of $P$ and the phase of the normalized summand. Let $\omega_j$ be the weights from~\Eref{2}, $A_j$ the moduli and $\psi_j$ these total phases. For $0\le u\le1.6$ the triangle inequality in weighted quadratic mean gives
+\[
+ \Bigl(\sum_j\omega_j\psi_j^2\Bigr)^{1/2}
+ \le .33Vw^3+1.04w
+ =\frac{.33u^3+1.04u}{\sqrt V}.
+\]
+In this range the minimum in~\Eref{3} equals $.32u^2$. Applying $\cos v\ge1-v^2/2$ and the bounds $.999\le A_j\le1.2$, we obtain
+\[
+ |\Phi(w)|\sum_j\omega_j A_j\cos\psi_j
+ \ge .999\, e^{-.63u^2}
+ - .6\, e^{-.32u^2}\sum_j\omega_j\psi_j^2 .
+\]
+The contribution through $u=1.6$ is therefore at least
+\[
+\int_0^{1.6}\Bigl(.999\, e^{-.63u^2}
+-\frac{.6}{3.6}e^{-.32u^2}(.33u^3+1.04u)^2\Bigr)\,du>.705.
+\]
+
+For the rest of the central arc, bound $e^{-\min(A,B)}$ by $e^{-A}+e^{-B}$. Because $A(w)$ from~\Eref{4} is increasing, its first contribution can be bounded using $w\le\min(u/\sqrt{3.6},4)$. The total absolute contribution from $u=1.6$ through $w=4$ is at most
+\begin{align*}
+ &\int_{1.6}^\infty A\bigl(\min(u/\sqrt{3.6},4)\bigr)e^{-.32u^2}\,\dd u
+ +\sqrt V e^{-5.5-.03V}\int_0^4 A(w)\,\dd w
+ <.420+.102.
+\end{align*}
+The program \filename{integrate.cpp} bounds these integrals by endpoint rectangles of width $.001$, bounding each factor in its own direction of monotonicity. The tail of the first integral beyond $u=15$ is less than $10^{-25}$ by Gaussian integration. The maximum of $\sqrt V e^{-5.5-.03V}$ over $V>0$ is $e^{-6}/\sqrt{.06}$. Table~\ref{tab:margin} summarizes the resulting budget.
+
+\begin{table}[ht]
+\centering
+\begin{tabular}{llr}
+\toprule
+Part of the path & Estimate & Contribution\\
+\midrule
+$0\le u\le1.6$ & real part & $+0.705$\\
+$u\ge1.6,\ w\le4$ & Gaussian tail & $-0.420$\\
+ & second term in~\Eref{3} & $-0.102$\\
+radial and outer parts & Section~\ref{sec:transfer} & $-0.060$\\
+\midrule
+\multicolumn{2}{l}{normalized integral} & $+0.123$\\
+\bottomrule
+\end{tabular}
+\caption{Contributions to the normalized contour integral.}
+\label{tab:margin}
+\end{table}
+
+Thus the coefficient is positive once~\Eref{3} and the outer bound have been verified. The remaining sections prove these estimates.
+
+% ===============================================================
+\section{Local estimates for short factors}\label{sec:short}
+% ===============================================================
+
+The following signed sum includes the mesh factor $h$. For $p$ running through positive multiples of $h$, write $[u,v]_h f=h\sum_{u<p\le v}f(p)$ and
+\begin{equation}
+\mathcal D f=[0,b]_h f+[0,a+b]_h f-[a,2a]_h f
+ -[c,c+b]_h f-[a+c,a+c+b]_h f .
+\lab{5}
+\end{equation}
+The positive intervals correspond to denominator indices in~\Eref{1}. Each factor has an ordered pairing of denominator and numerator, with the latter at least the former. In scaled units the pairs are $(p,p+a)$ for $0<p\le a$, and $(p,p+c)$, $(a+p,a+p+c)$ for $0<p\le b$.
+
+For $x=2$ put
+\begin{align*}
+v(p)&=\frac{p^2}{4\sinh^2 p},&
+G(p,w)&=\frac12\log\Bigl(1+\frac{\sin^2(pw/2)}{\sinh^2 p}\Bigr),\\
+&&J_0(p,w)&=\sum_{j\ge1}\frac{e^{-2jp}}{j}\bigl(jpw-\sin(jpw)\bigr).
+\end{align*}
+Then $V=2\mathcal D v/h$, $-\log|\Phi|=2\mathcal D G/h$, and the absolute centered argument is $2|\mathcal D J_0|/h$, by expanding logarithms. In particular $V\le 4R\int_0^\infty v(p)\,dp=R\pi^2/6$ by monotonicity and geometric expansion. For compact parameters, $V$ is at most its value at $x=0$, as proved below. This is at most $2R$ by summing the pair variance $(p_{\mathrm{hi}}^2-p_{\mathrm{lo}}^2)/12$ with multiplicity two over at most $2R$ pairs.
+
+\subsection{An estimate from the product for the hyperbolic sine}\label{sec:sinhproduct}
+
+We now give an elementary estimate for all pairs contained in $[0,1]$ and all $0\le x\le2$. Use the product for $\sinh z/z$ over its imaginary zeros. With $\xi=x-\ii w$, the centered logarithm of a bracket quotient is, up to constant and linear terms, a sum over $j\ge1$ of integrals of
+\[
+B_{\tau}(\xi)=\frac{\xi^2}{1+\tau \xi^2}
+\]
+in $\tau$ from $(p_{\mathrm{lo}}/(2\pi j))^2$ to $(p_{\mathrm{hi}}/(2\pi j))^2$. This follows by differentiating $\log(1+\tau \xi^2)$ in $\tau$. Differentiation and summation are justified by uniform convergence on the compact domain in use. Write $A=\tau x^2$, $B=\tau w^2$ and $D_0=(1+A-B)^2+4AB$. The variance integrand $B_{\tau}''(x)=2(1-3A)/(1+A)^3$ decreases with $x$. The ratio
+\[
+\frac{\Re\bigl(B_{\tau}(x)-B_{\tau}(x-\ii w)\bigr)}{w^2 B_{\tau}''(x)/2}
+ =\frac{(1-3A-B)(1+A)^2}{(1-3A)D_0}
+\]
+is at least $.64$ for $w\le4$. Indeed $A\le.102$ and $B\le.406$, so it is at least $(1-B/.694)/(1-1.47B+B^2)\ge.64$. For $w\le.9$ it is at most $1/(1-B)^2<1.26$. The centered imaginary part divided in modulus by $w^3 B_{\tau}''(x)$ is
+\[
+\frac{x\tau\,|2-2A-B|\,(1+A)}{D_0(1-3A)}<.33\qquad(0\le w\le .9).
+\]
+These give~\Eref{3} in the compact case once the variance lower bound has been verified at $x=2$. They also apply separately to the central Gaussian block when $2a\le1$.
+
+% ===============================================================
+\section{Local interval certificate at \texorpdfstring{$x=2$}{x=2}}\label{sec:local}
+% ===============================================================
+
+The program \filename{local.cpp} checks lower bounds on the signed sum~\Eref{5}. It treats real scales, including the small variations allowed by the discrete endpoints. It checks the tests in Table~\ref{tab:modes}, in order.
+
+\begin{table}[ht]
+\centering
+\begin{tabular}{cll}
+\toprule
+Mode & Function tested by $\mathcal D$ & Required lower bound\\
+\midrule
+0 & $v$ & $1.8h$\\
+1, 2 & $.33v\mp J_0/w^3$ & $0$ for $w\le.9$\\
+3 & $.63v-G/w^2$ & $0$ for $w\le.9$\\
+4 & $G/w^2-.32v$ & $0$ for $w\le4$, or mode 5 succeeds\\
+5 & $G-.03v$ & $2.75h$\\
+\bottomrule
+\end{tabular}
+\caption{The local tests.}
+\label{tab:modes}
+\end{table}
+
+Mode 0 gives the variance bound in~\Eref{3}. Modes 1 and 2 give the two signs of the phase bound, and mode 3 gives the lower bound on $|\Phi|$. Mode 4 with its alternative gives exactly the minimum in~\Eref{3}. In particular, the factor of two in the conversion $-\log|\Phi|=2\mathcal D G/h$ turns $2.75h$ into $5.5$. All quotients at zero use limits.
+
+\subsection{Bounds on a cell}
+
+Take $D=2048$, and divide the scaled index into cells $[p,q]$ of length $1/D$, with angular intervals $[w,W]$ of length $1/40$. Write $v_-=v(q)$ and $v_+=v(p)$. The function $s(y)=\sin(y)/y$ decreases on $[0,\pi]$. Beyond $\pi$, the code bounds $|s|$ by using the Lipschitz bound $1$ for sine about the midpoint of $[pw/2,qW/2]$ and dividing by the endpoint bounds for the argument. With $s_-,s_+$ lower and upper bounds for $|s|$, the lower and upper bounds for $G/w^2$ over the cell are
+\[
+\frac{\log(1+W^2v_-s_-^2)}{2W^2},
+ \qquad \frac{\log(1+w^2v_+s_+^2)}{2w^2}.
+\]
+For the phase define $T_j(p)=p^j\sum_{d\ge1}d^{j-1}e^{-2dp}/j!$. The alternating Taylor bounds for sine give
+\[
+ T_3-W^2T_5\le J_0/w_{\mathrm{act}}^3\le T_3-w^2T_5+W^4T_7,
+\]
+where the phase is evaluated at the actual angle $w_{\mathrm{act}}\in[w,W]$. Differentiating a geometric series gives
+\begin{align*}
+ T_3/v^{3/2}&=\cosh p/3,\\
+ T_5/v^{5/2}&=(2\cosh(3p)+22\cosh p)/120,\\
+ T_7/v^{7/2}&=(2\cosh(5p)+114\cosh(3p)+604\cosh p)/5040 .
+\end{align*}
+These positive increasing factors are bounded separately from the decreasing powers of $v$.
+
+\subsection{Mesh sums and subdivision}
+
+Use integer box endpoints $a_0,A_0,b_0,B_0$ in units of $1/D$ for $a$ and $b$. Cap each variable at $16$, with the last cell also representing all larger values. For a box,
+\[
+h\le h_0=\min(.04,\,B_0/(33D)),\qquad
+ c\ge c_0=\begin{cases}
+ b_0/D, & A_0\ge D/2,\\
+ \max(b_0,D-A_0-B_0)/D, & A_0<D/2 .
+ \end{cases}
+\]
+Let $H$ be the first entry of $1,3,6,10,15,20,25,30,36,42,50,60,70,82$ that is at least $Dh_0$.
+
+A mesh sum equals the integral over the same interval of the function evaluated at the next mesh point. Consequently, lower and upper step functions for it are obtained by taking the minimum and maximum of the cell bounds over the current cell and the next $H$ cells. Their prefix integrals are denoted \filename{pl} and \filename{pu}. For intervals starting at $c$ and $a+c$, we use the nonnegative decreasing upper envelope over all cells to the right (\filename{env}). This permits substitution of the smallest possible start and the largest possible length.
+
+\lead{Endpoints and truncation}
+We use the minimum lower prefix over the possible ends, and the maximum upper prefix at $2a$ minus the minimum upper prefix at $a$. For boxes wider than $32$ cells, the shortcuts use the bounds $-1/4\le f\le1$ for the test functions, which are immediate from the cell formulas (in particular $J_0/w^3\le T_3\le1/24$).
+
+The outer intervals beyond $16$ have negligible mass. For $p\ge16$ we have $v\le1.001p^2e^{-2p}$, $G\le2.001e^{-2p}$, $G/w^2\le v/2$ and $T_3\le .168p^3 e^{-2p}$. All test functions there are smaller than $10^{-9}$ in modulus, with total absolute right sum beyond $16$ below $10^{-9}$ per interval by decreasing integral comparison. The envelope has a $10^{-9}$ floor. For a start clipped at $16$, the omitted part satisfies the same tail bound.
+
+\lead{The small box}
+For $a\le460/D$ and $b\le92/D$, we use Section~\ref{sec:short} for the central block. In the other two blocks, each lower argument is at most $552/D$ and each upper one is at least $1496/D$. The program uses the first $553$ cells and the envelope from cell $1495$, with indices starting at zero. It verifies that each pair difference is at least $3.6/132$ for mode 0 and is nonnegative in the other tests, allowing alternatively a difference of at least $5.5/132$ in mode 5.
+
+There are $2k\ge66$ such pairs. Both blocks use the same alternative. The central block also satisfies the auxiliary inequality for mode 5 whenever $.32w^2\ge.03$. For smaller $w$ we use mode 4, since the mode 5 pair bound would be impossible ($G\le w^2/8$).
+
+\lead{Stopping rule}
+All other boxes are bisected on the longer side until the required inequalities hold with a margin of at least $10^{-5}$, or a failure is reported. The margin concerns the sums including $h$, except for the small-box test, where it concerns each pair. No assertion about larger indices is inferred by extrapolation.
+
+% ===============================================================
+\section{Outer estimates for individual factors}\label{sec:outer}
+% ===============================================================
+
+In this section we use~\Eref{5} also for $N_{k'}$ with $k'=\min(j,r-j)$ and $j\in\{k,k-1,k+1\}$, so that $k'\ge32$. We redefine $b=k'/R$ and $c=(r-k')/R$ in this section only. Put
+\[
+C(p)=\log(\sinh(p)/p),\qquad L(p)=\log\coth p,\qquad
+ U(w)=h^{-1}\mathcal D\bigl(G(\cdot,w)+\epsilon C\bigr),
+\]
+where $\epsilon=1$ in the compact case and $\epsilon=0$ otherwise. For $4\le w\le\pi R$ the bound we need is
+\begin{equation}
+U(w)\ge 9+1.3\log(R/66).
+\lab{6}
+\end{equation}
+This holds except possibly in the small parameter box $a\le460/D$, $b\le92/D$, where we give a different estimate in Section~\ref{sec:smallbox}.
+
+\subsection{Subdivision for the outer bound}
+
+The program \filename{proof.cpp} uses boxes as in Section~\ref{sec:local}, here capped at $12$, with
+$h\le h_0=H_0/D$ and $H_0=\min(82,\lceil B_0/32\rceil)$.
+It checks the lower bound $h_0(9+1.3\log(1/(66h_0)))+10^{-5}$ for the signed sum including $h$. This suffices since the target increases in $h$ on this interval. Beyond $12$, the noncompact tail of $G$ is bounded by $L(p)<2.001 e^{-2p}$, giving total error below $10^{-8}$. Compact intervals end by $1$. The compact domain satisfies $a\le1/2$ and $a+2b\le1$.
+
+\lead{Intermediate angles}
+For $4\le w\le85$, subdivide at spacing $.025$ through $w=6$ and $.25$ thereafter. For a slab $[w,W]$ and a mesh cell starting at $p$, use $q=p+(H+1)/D$, where $H$ rounds $H_0$ upward to the list in Section~\ref{sec:local}. The minimum of $|\sin(zy/2)|/\sinh y$ on $w\le z\le W$, $p\le y\le q$ occurs at a corner unless an interior zero is possible. Indeed, in a single lobe the absolute sine is concave and the denominator is positive and convex in $y$, so the ratio is bounded below by its endpoint minimum. The same argument applies in $z$. At $p=0$ we use the limit, with $qW/2<\pi$. We use the lower bound zero if the angular interval can meet a zero of the sine away from zero. This gives lower prefix integrals for $G$, adding $\epsilon C(p)$ in each cell.
+
+For the subtracted intervals use the decreasing majorant
+\[
+\tfrac12\log\Bigl(1+\bigl(\sin(\min(\pi/2,Wy/2))/\sinh y\bigr)^2\Bigr)+\epsilon C(y).
+\]
+Without $C$ this is decreasing by monotonicity of $\sin z/z$ on the first quadrant. With $C$ and $y\le\pi/W$, the exponential of twice the majorant is
+$(\sinh y/y)^2+(\sin(Wy/2)/y)^2$. The derivative of the first term is at most $y$ for $y\le\pi/4$ by its series. For $0\le z\le\pi/2$, $-(\sin z/z)'=\int_0^1 v\sin(vz)\,dv\ge2z/(3\pi)$, so the derivative of the second term is at most $-8(W/2)^4y/(3\pi^2)$. On the rest of $[0,1]$ the majorant is $\log(\cosh y/y)$, again decreasing. Thus one can use left rectangles, the smallest possible starts and the largest lengths for the last two intervals of~\Eref{5}, and enlarge $[a,2a]$ to the box endpoints. Any extension beyond $1$ for compact parameters only adds nonnegative terms to the upper bound.
+
+\subsection{Large angles}
+
+For $w\ge T$ take $T=85$ in general and $T=40$ on $a\ge550/D$ or $b\ge245/D$. Separate subdivisions starting at these two boundaries allow the intermediate test to stop at $40$ there.
+
+Let $\theta=w/R$. Concavity in $\sin^2(j\theta/2)$ gives
+\[
+G(jh,w)\ge L(jh)\sin^2(j\theta/2).
+\]
+The corresponding cosine sum satisfies
+\begin{equation}
+h\sum_{j\ge1}L(jh)\cos(j\theta)\le\frac{\pi}{2w}.
+\lab{7}
+\end{equation}
+Indeed, expand $L(y)=2\sum_{d\ge1,\ d\ \mathrm{odd}}e^{-2dy}/d$. For $z>0$ and $0<\theta\le\pi$ we have $\Re\bigl(1/(e^{z-\ii\theta}-1)\bigr)\le z/(z^2+\theta^2)$. Clearing denominators gives the equivalent inequality
+$(z^2+\theta^2)(\cos\theta-e^{-z})\le2z(\cosh z-\cos\theta)$.
+When the left side is positive, $\theta<\pi/2$ and $1-\cos\theta\ge.4\theta^2$, giving $\theta^2<2.5z$. The left side is then at most $z^3+z\theta^2-.4z^2\theta^2$, and the right side is at least $z^3+z\theta^2-z\theta^4/12$. Summing the resulting bounds gives~\Eref{7} by
+$\sum_{d>0,\ d\ \mathrm{odd}}1/(d^2+y^2)=\pi\tanh(\pi y/2)/(4y)$, obtained by logarithmic differentiation of the product for $\cosh$.
+
+\lead{Positive intervals}
+For a prefix ending at $p$, the omitted cosine tail has absolute scaled sum at most $h L(p)/(2\sin(\theta/2))$, by the geometric series in the expansion of $L$ and
+$|1-\rho e^{\ii\theta}|\ge2\sqrt\rho\,\sin(\theta/2)$.
+This is at most $L(p)(1/T+h/2)$, since $\csc z\le1/z+1$ on $(0,\pi/2]$. By convexity, the right sum for $L$ through $p$ is at least
+\[
+\int_h^p L(y)\,dy+\frac h2\bigl(L(h)+L(p)\bigr).
+\]
+This expression decreases with $h$ and increases with $p\ge h$ for $h\le82/D$. For the latter, use $-L'(p)/L(p)\le 2/(1-e^{-4p})\le 2+1/(2p)$, which follows from the exponential expansion. Thus, if the lower box endpoint satisfies $p_0\ge h_0$, we use half the nonnegative part of
+\[
+\int_{h_0}^{p_0}L(y)\,dy+\frac{h_0}2\bigl(L(h_0)+L(p_0)\bigr)
+ -1.571/T-L(p_0)(1/T+h_0/2).
+\]
+Otherwise we use zero. In either case we add $\epsilon\int_0^{p_0} C(y)\,dy$. These lower integrals use right rectangles for $L$ and left rectangles for $C$.
+
+\lead{Negative intervals}
+For the negative intervals $[s,t]$ we use the smaller of the two upper bounds
+\begin{align*}
+ &\int_s^t \bigl(L(y)+\epsilon C(y)\bigr)\,\dd y,\\
+ &\int_s^t\Bigl(\tfrac12\log(1+.5/\sinh^2 y)+\epsilon C(y)\Bigr)\dd y+
+ \frac{1/T+h_0/2}{\cosh(2s)}.
+\end{align*}
+The second follows from the tangent line at $\sin^2=1/2$, whose oscillating term is $-\cos(j\theta)/(2\cosh(2jh))$, and summation by parts on that interval. Both integrands decrease on the required domain. We use left rectangles, bounding the first cell by $(\log D+1.001)/D$, obtained by integrating $-\log y+.001$. Intervals are chosen as for intermediate angles.
+
+\subsection{The small parameter box}\label{sec:smallbox}
+
+In this box $a<.225$, $b<.045$, $c>.73$ and $a+c>.955$. We claim
+\begin{equation}
+U(w)\ge .45 k'+.03ma^2-2.5
+ +.32 k'\,\mathbf{1}_{w\ge85}\log\min(w/85,\,.045/b).
+\lab{8}
+\end{equation}
+
+\lead{The central binomial factor}
+First consider only $B(2m,m)$. Its contribution to $U$ is at least $.03ma^2-2.5$. For $aw\le2.3$ we use the pair calculation of Section~\ref{sec:sinhproduct}, now with $A\le.021$ and $B\le(4.6/(2\pi))^2<.537$. The real-part ratio is still at least $.64$, as one sees by substituting these bounds into the rational expression there; it is bounded below by $(1-B/.937)/(1-1.87B+B^2)$. The variance at $x=2$ is at least $.85$ times its value $(m+1)a^2/6$ at zero. The cost from $C$ is at most $(m+1)a^2/3$, by integrating that variance twice. These give the assertion since $w\ge4$.
+
+For $aw>2.3$, take $2m$ independent Bernoulli variables with odds $\exp(-2(j-(2m-1)/2)/R)$ for $j=0,\ldots,2m-1$. Conditional on their sum being $m$, the characteristic function of the sum of their indices equals, up to a phase, the normalized Gaussian binomial at radius $e^{-2/R}$, by the finite $q$-binomial theorem. The count is symmetric unimodal by pairing opposite indices (each pair gives a symmetric unimodal three-term distribution). Its variance is at most $m/2$, so by Chebyshev's inequality its central probability is at least $.75/(2\sqrt{2m}+1)>1/(6\sqrt m)$.
+
+Each Bernoulli variance is at least $.23$. Fourier inversion to select the count gives a modulus bound of
+\[
+6\sqrt m\,\exp\bigl\{- .23\bigl(2m-1/\sin(\theta/2)\bigr)\bigr\}.
+\]
+Indeed, the joint modulus is bounded by $\exp\bigl(-.46\sum_j\sin^2((v+j\theta)/2)\bigr)$ for every count angle $v$, and the cosines can be summed geometrically. Now $1/\sin(\theta/2)\le\pi m/2.3$. Subtracting $\log(6\sqrt m)$ and the same $C$ cost from $.23m(2-\pi/2.3)$ gives at least $.03ma^2-2.5$ by elementary minimization. The case $m=0$ is immediate.
+
+\lead{The remaining pairs}
+For each pair of remaining numerator indices, the cost is at most
+$\log(\cosh(.73)/.73)+\log(\cosh(.955)/.955)<1.02$; this is also valid without $C$, using $L$. For $4\le w\le9$ both denominator terms have $G>.75$, since their arguments $p$ are at most $.27$ and $\sin(2p)/\sinh p$ is decreasing there. For $9\le w\le85$ the first alone has $G>1.49$, since $p\le.045$ and $\sin(wp/2)\ge\sin(9p/2)$.
+
+For $w\ge85$ set $z=wb=k'\theta$. If $z\le\pi$, the first denominator average is at least $\log(w/\pi)-.001$ by $\sin y\ge2y/\pi$. Otherwise use
+\[
+G(jh,w)\ge\sin^2(j\theta/2)\bigl(\log(1/b)+\log(k'/j)\bigr).
+\]
+For $\pi<z\le2\pi$, the average of the sine-squares is at least $1/2$, by the exact sum $k'/2+1/4-\sin((k'+1/2)\theta)/(4\sin(\theta/2))$ divided by $k'$. For $z>2\pi$ it is at least $.42$, since every prefix of length $s$ has sum at least $(s-1/\theta)/2$ by the geometric formula and the cosecant bound above. Integrating this prefix bound with weight $dy/y$ from $1$ to $k'$, using $s=\lfloor y\rfloor$, shows that the average contribution of $\log(k'/j)$ is at least
+$(1-e+e\log e)/2>.24$, where $e=1/k'+1/z$. These bounds give~\Eref{8}. Indeed, for $z>2\pi$ the first denominator contributes at least $.42\log(1/b)+.24$ on average. Write $\log(1/b)=\log(1/.045)+\log(.045/b)$ and use $\log(1/.045)>3.10$. For $\pi<z\le2\pi$ use $.5\log(1/b)$ instead. In the case $z\le\pi$, the bound $\log(w/\pi)-.001$ suffices even with the extra term $.32\log(w/85)$ in the target.
+
+% ===============================================================
+\section{Transfer to the contour}\label{sec:transfer}
+% ===============================================================
+
+In this section each $U$ uses its own reflected position as in Section~\ref{sec:outer}, so $b$ in~\Eref{8} is always that reflected position divided by $R$.
+
+For a polynomial $N_j$ of degree $d_j$, we call $|N_j(z)|\,|z|^{-d_j/2}$ its centered modulus. On the outer circle,~\Eref{1} gives exactly $e^{-U(w)}$ for the ratio of this centered modulus to the centered value on the positive axis, taken at $1$ in the compact case and at $t$ otherwise. Indeed, $G$ is the angular log change of a single Euler factor, and $C$ is the centered real log change of the corresponding unnormalized bracket numerator at radius $e^{-2/R}$ relative to radius $1$. The factors common to all brackets cancel. The centered value on the positive axis at $t$ is at least that at $1$, by symmetry and positivity.
+
+\lead{The radial segment}
+On the compact radial segment, the centered modulus is bounded by its value at the inner end. To see this, use the representation by $B_{\tau}$ from Section~\ref{sec:sinhproduct} with $w=4$ and real coordinate $y$ varying from $x$ to $2$. For $\tau \le1/(4\pi^2)$,
+\[
+\partial_y\Re B_{\tau}(y-4\ii)
+ =\partial_\tau \frac{2y\tau(1+\tau (y^2+16))}{(1+\tau (y^2+16))^2-64\tau }\ge0 .
+\]
+In fact, after removing the factor $2y$, the numerator of the last derivative is $1+2\tau L_0+\tau ^2 L_0(L_0-64)$ with $L_0=y^2+16\le20$, which is bounded below by $1-20\cdot64/(4\pi^2)^2>0$. Thus~\Eref{6} or~\Eref{8} at $w=4$ controls the entire radial segment.
+
+\lead{Normalization}
+Let $X$ be the current radial coordinate, so $x\le X\le2$. For $P$, the extra radial factor after dividing by $P(t)t^{-s}$ is $\exp((s-d)(X-x)/R)\le1$. For $Q$, the corresponding exponent uses $s-d+2$, giving an extra factor at most $e^{4/R}$, and $Q(t)/P(t)\le1$. The monomial $q^{-k}$ costs at most $e^{2k/R}$, while $q^4$ costs at most $1$.
+
+If $k\le R$, use~\Eref{2} in the form $F=q^{-k}(P-Q)$ or $F=P-q^4Q$. By $1/H(t)\le[k+1]_t\le k+1$ and $2|uv|\le |u|^2+|v|^2$ for the factors of $Q$, the normalized modulus is bounded by a sum of squared attenuation factors $e^{-2U(w)}$ with nonnegative weights totaling at most
+\[
+(k+1)e^{2k/R}(1+e^{4/R}).
+\]
+In the compact case $k/R\le1/2$. In the noncompact case $X=x=2$, so we may replace $e^{4/R}$ by $1$. In both cases the bound is below $16R$.
+
+If $k>R$, we are in the noncompact case. Use~\Eref{2} term by term at radius $e^{-2/R}$, with $|1-z|\le2$, $|1-z^{a'+1}|\ge1-e^{-2}$ for $a'\in\mathcal A$, and $1/H(t)\le(1-e^{-2/R})^{-1}\le R/2+1$. Thus the multiplier costs at most
+\[
+4\cdot\frac{2}{1-e^{-2}}\left(\frac{1+e^{-2}}{1-e^{-2}}\right)^3(R/2+1)<16R .
+\]
+Only $P$ occurs in this bound.
+
+\subsection{Integration over the outer path}
+
+We integrate the bounds separately. Each of the at most three positions $k-1,k,k+1$ uses its own bound from Section~\ref{sec:outer}, even when adjacent positions lie on opposite sides of the small box.
+
+\lead{General estimate}
+The contribution subject to~\Eref{6}, including the radial segment of scaled length at most $2$ before multiplication by $\sqrt V$, is at most
+\[
+(\pi R+2)\sqrt{2R}\cdot16R\cdot e^{-18}(R/66)^{-2.6}<.045
+ \qquad(R\ge25).
+\]
+
+\lead{Small box}
+If a term uses~\Eref{8}, write $j=k'$ for its reflected position. Then $k\le j+1$, $j\ge32$, $k/R\le.045+1/R$, and the total weights in the estimate with $k\le R$ are below $2e^2(j+2)$. Also $V\le k+ma^2$ for the original $P$ in this case. Indeed, the central contribution is at most $(m+1)a^2/3$ by the compact pair computation for $2a<1$, and each of the $2k$ remaining pairs contributes at most $1/4$ before doubling, by the formula for $v$ or the compact zero-tilt bound. Hence $\sqrt V e^{-.06ma^2}\le\sqrt{j+1}$. The integral of the extra power from~\Eref{8} beyond $w=85$ is at most
+\[
+\frac{85}{.64j-1}+\pi R(.045/b)^{-.64j}<80j .
+\]
+This follows by splitting the minimum and using $R\ge j/.045$. The radial segment and the arc up to $w=85$ have combined unscaled length at most $87$ in the $(w,X)$ coordinates. Thus, even allowing three terms, the contribution is at most
+\[
+3\sup_{j\ge32} 2e^2(j+2)\sqrt{j+1}\,(87+80j)\,e^{5-.9j}<.002,
+\]
+by monotonicity, with value below $.001057$ at $j=32$. Together these bounds are less than $.060$, as required.
+
+\lead{Conclusion of the analytic argument}
+By Section~\ref{sec:central}, the normalized integral is at least $.705-.420-.102-.060=.123$. The normalizing factor in Section~\ref{sec:contour} is positive, so $[q^s]F>0$ throughout the remaining range. Together with Lemma~\ref{lem:boundary}, this proves Theorem~\ref{thm:main}, given the verifications of Sections~\ref{sec:local}, \ref{sec:outer} and~\ref{sec:checks} and Appendix~\ref{app}. \qed
+
+% ===============================================================
+\section{Numerical conventions and verification}\label{sec:checks}
+% ===============================================================
+
+The source files implement deterministic subdivisions and can also be read as pseudocode in real arithmetic. The tests that accept boxes require slack of at least $10^{-5}$, with a separate tail allowance as described above. This section gives the arithmetic error budget that justifies treating these floating-point checks as enclosures.
+
+\lead{Arithmetic}
+All computations use IEEE binary64 with round-to-nearest and floating-point contraction disabled, as in \filename{run.sh}. The input coordinate grids, except the angles, are dyadic. The slab endpoints in units of $1/40$ have absolute conversion error below $3\cdot10^{-14}$. The mesh ceilings are computed by integer comparisons. Standard operations and square root have relative error at most $2^{-53}$ on nonzero normal results, and no subnormal values occur. A minimum or maximum of approximate inputs inherits the largest absolute input error.
+
+\subsection{Errors in elementary functions and tables}
+
+\lead{Elementary functions}
+The header \filename{elementary.hpp} implements explicit series. Sine reduces by the nearest multiple of $\pi$ and then uses degree $25$ on $|y|\le1.571$. The absolute series remainder is at most $1.571^{27}/27!$. The argument before reduction is below $520$, with reduction error below $10^{-12}$, including input rounding. The total sine error is below $2\cdot10^{-12}$ (Horner roundoff is bounded by $60\cdot2^{-53}\sinh(1.571)$). The zero-crossing test widens the angular range by $10^{-10}$. When the first endpoint is zero, the other endpoint is below $2$.
+
+The exponential uses degree $20$ on $[0,1]$ with remainder at most $e/21!$, followed by at most seven squarings and possibly one reciprocal. The initial relative error is below $5\cdot10^{-15}$, hence the final relative error is below $10^{-12}$. The direct odd series for $\sinh$ on $[0,1]$ avoids cancellation. Both hyperbolic functions have relative error below $4\cdot10^{-12}$ for the arguments used.
+
+The logarithm reduces to $2\operatorname{artanh}u$ with $0\le u\le1/3$, using terms through degree $39$, with error below $2(1/3)^{41}/(41(1-1/9))$ before rounding. Including rounding and the term (exponent)$\cdot\log 2$, its error on the positive machine inputs that occur is below $10^{-12}$.
+
+\lead{Propagation through the tables}
+In the outer tables, all nonzero arguments dividing a sine are at least $1/2048$ before taking $\sinh$. The derivative of $\tfrac12\log(1+y^2)$ is bounded by $1/2$, and a relative change in $y$ changes that expression by at most the corresponding absolute log change. Thus an allowance of $10^{-8}$ per integrand value suffices. The compact cost and the far-table functions use positive ratios and logarithms and have errors below $10^{-9}$.
+
+In the local tables, the smallest nonzero argument in a sinc denominator is $1/(2048\cdot80)$. When it is below $.01$, the sine routine needs no range reduction, so the sinc relative error there is below $10^{-12}$. For arguments at least $.01$, the absolute sinc error is below $3\cdot10^{-10}$. In evaluating $\log(1+y)/w^2$, the nonzero $w$ is at least $.025$, and the effect of rounding the sum and the logarithm is below $2\cdot10^{-9}$ after division. Changes in $v\,s^2$ are amplified by at most $1$ in this quotient.
+
+The $T_j$ formulas involve only positive products with relative errors below $10^{-9}$ before the signed combinations. Their magnitudes on the cells are below $1$, as follows from $p^j\sum d^{j-1}e^{-2dp}/j!$ by comparison with the integral plus the maximum summand for $p\le1$, and from the explicit hyperbolic formulas for $p\ge1$. The cell endpoint substitutions change each such positive product by a factor at most $e^{7/2048}$ relative to using a common endpoint. The local integrand error allowance of $10^{-8}$ therefore suffices as well.
+
+\lead{Accumulation}
+Each prefix integrates over at most $16$ units of length. Accumulating at most $32768$ terms bounded by $10$ before division by $2048$ introduces absolute error below $10^{-9}$ per prefix, by the standard bound $Nu/(1-Nu)$ times the absolute sum, with $u=2^{-53}$. Even twelve prefix errors of $16\cdot10^{-8}+10^{-9}$, together with the tail, elementary-function, endpoint and comparison errors, fit within $4\cdot10^{-6}<10^{-5}$. The integration program needs only errors below $10^{-4}$, uses a smaller argument range, and has no small divisors other than the removable sine ratio. The algebraic certificates of Appendix~\ref{app} use exact integer arithmetic.
+
+\subsection{Reproduction record}
+
+From the directory containing the sources, run \filename{sh run.sh}. The script compiles the four programs in a temporary directory and stops on any failed check. A C++17 compiler supporting signed 128-bit integers with overflow checks is required. The reference run used GCC~14.2. Table~\ref{tab:repro} reports the bounds and cumulative visit counts.
+
+\begin{table}[ht]
+\centering
+\small
+\begin{tabular}{llrr}
+\toprule
+Program & Stage & Reference run & Second run\\
+\midrule
+\filename{integrate.cpp} & central lower sum & $0.70645360$ & $0.7064535998$\\
+ & Gaussian upper sum & $0.41786774$ & $0.4178677373$\\
+ & envelope upper sum & $10.02223380$ & $10.0222338049$\\
+\midrule
+\filename{local.cpp} & variance & $63\,921$ & $63\,975$\\
+ & mode 1 & $75\,734\,715$ & $75\,735\,111$\\
+ & mode 2 & $79\,435\,620$ & $79\,437\,478$\\
+ & mode 3 & $113\,836\,959$ & $113\,847\,719$\\
+ & mode 4 with alternative & $161\,594\,748$ & $161\,611\,605$\\
+\midrule
+\filename{proof.cpp} & noncompact, large & $2\,412$ & $2\,412$\\
+ & noncompact, intermediate & $148\,340$ & $148\,347$\\
+ & compact, large & $150\,692$ & $150\,699$\\
+ & compact, intermediate & $277\,390$ & $277\,439$\\
+\midrule
+\filename{verify\_layers.cpp} & integer certificates & $742\,576$ & ---\\
+\bottomrule
+\end{tabular}
+\caption{Bounds and cumulative subdivision counts. Visit counts are cumulative within each program; each accepted region covers all admissible parameters in it.}
+\label{tab:repro}
+\end{table}
+
+\lead{Consistency checks}
+The second run, implemented in \filename{audit/extra.py}, uses extended precision with the system mathematical library and doubles the acceptance margin from $10^{-5}$ to $2\cdot10^{-5}$, with the same subdivision logic. Because a larger margin causes some boxes to be split further, its visit counts are slightly larger than in the reference run; this is expected. The second run is a consistency check on the implementation, not an additional rigorous enclosure. A separate $60$-digit quadrature in \filename{audit/identities.py} gives approximately $0.70744456$, $0.41754620$ and $10.01911120$ for the three integrals, in agreement with the directions of the rectangle bounds.
+
+\lead{Exact checks of the expansions}
+The script \filename{audit/identities.py} also checks~\Eref{A1} against the defining quotient and~\Eref{A6} against direct products, for $2\le n\le8$ and $r\ge2$. It uses exact integer arithmetic at $q=2,\ldots,1026$, with $420$ instances of~\Eref{A6} per evaluation point. This exceeds the degree bound $16n^2$ for these comparisons: the eight Gaussian factors in the expanded form of~\Eref{A6} each have degree at most $n^2$, the two $T$ factors together have degree at most $2n^2$, and the monomial has degree at most $6n^2$ on the support. These checks serve to detect transcription or implementation errors; the proof itself relies on the general identities established in Appendix~\ref{app}.
+
+% ===============================================================
+\appendix
+\section{Proof of the boundary lemma}\label{app}
+% ===============================================================
+
+We prove Lemma~\ref{lem:boundary} simultaneously for all $m$ and $r$. The variables $H$ and $h$ from the contour argument are no longer in use in this appendix. We need the auxiliary inequality~\Eref{A4} only for $0\le h\le64$.
+
+\subsection{Ingredients}\label{app:ingredients}
+
+Call a nonnegative palindromic polynomial that is increasing up to its middle \emph{symmetric unimodal}. Products preserve this property, as one sees by expanding into centered strings $q^t[1+d-2t]$ of total degree parameter $d$. We use the classical unimodality of Gaussian binomial coefficients (see, e.g.,~\cite{OHara}) and Qin's theorem~\cite[Theorem~1.1]{Qin} that
+\[
+T_i=\frac{f(2m)f(2i)}{f(m)f(i)f(m+i)}
+\]
+is symmetric unimodal of degree $m^2+i^2-mi$.
+
+\begin{lemma}[Comparison lemma]\label{lem:comparison}
+Suppose $P,Q$ are symmetric unimodal with nonzero constant terms and
+$Q/P=[a][b]/([a+c][b+d])$ for $a,b>0$ and $c,d\ge0$. Then $P\succeq Q$ and $P\succeq q^{c+d}Q$.
+\end{lemma}
+
+\begin{proof}
+We have
+\[
+P-Q=Pq^a\frac{[c]}{[a+c]}+Qq^b\frac{[d]}{[b]}.
+\]
+Through the middle of $Q$, both terms have nonnegative coefficients, using $1/[s]=(1-q)\sum_{u\ge0}q^{su}$. To extend the comparison from the middle of the smaller-degree polynomial to the whole range, reflect each higher index in its middle. The coefficient of the larger-degree polynomial can only increase on moving from the reflected index to the given index, by symmetry and unimodality. Finally, reverse the whole comparison in degree $\deg P$.
+\end{proof}
+
+For $m=0$ we have $N_k=B(n,k)^2$. Apply Lemma~\ref{lem:comparison} with $P=B(n,k)^2$, $Q=B(n,k-1)B(n,k+1)$ and ratio $[k][\ell]/([k+1][\ell+1])$, and then multiply $P-Q$ by $P+Q$.
+
+For general $m$ we use the expansion of Rodelet--Causse and Tevlin~\cite[Eq.~(117)]{RCT}:
+% TODO: check that the equation/corollary number matches the version of [RCT] you cite.
+% The arXiv version 2505.09821 states the equivalent form as Corollary 3, Eq. (125).
+\begin{equation}
+N_b=\sum_{i\ge0}q^{mi+i^2}\,T_i\, B(r,b+i)\,B(b+i,2i).
+\lab{A1}
+\end{equation}
+The two Gaussian factors equal $B(r,2i)B(r-2i,b-i)$ for valid indices. Hence the rows are symmetric and coefficientwise increasing up to the middle by Lemma~\ref{lem:comparison}, as also proved by Tevlin~\cite[Corollary~2]{Tevlin}. This gives the middle case or cases by multiplication. Assume $k\le\ell$ from now on.
+
+Group the products $N_{k+e}N_{k-e}$ obtained from~\Eref{A1} by $h=i+j$, where $i$ and $j$ are the summation indices of the two factors. Denote the contribution of a group by $P_h(e)$ and put $D_{k,h}=P_h(0)-P_h(-1)$. Only $0\le h\le2k$ occur.
+
+\subsection{A comparison valid at all indices}\label{app:allindices}
+
+Set $A=2k-h$, $C=2\ell-h$, $z=i-h/2$ and $j=h-i$. On the lattice $\mathbb Z-h/2$ define the following sequences, extended by zero outside their natural supports:
+\[
+W_z=q^{i^2+j^2}T_iT_j B(2h,2i),\quad
+F_z=B(A,A/2-z),\quad G_z=B(C,C/2-z).
+\]
+All three are symmetric and coefficientwise decreasing as $z\ge0$ increases. For $W$, the unshifted part at $z+1$ divided by that at $z$ is $[j][m+j]/([i+1][m+i+1])$, and the exponent increases by $2(i-j+1)$, exactly the degree loss in Lemma~\ref{lem:comparison}. For $F$ and $G$ use a single Gaussian ratio.
+
+Cancelling factorials gives
+\begin{equation}
+P_h(e)=q^{mh}\frac{f(r)^2}{f(2h)f(A)f(C)}
+\sum_z W_z F_{z-e} G_{z+e}.
+\lab{A2}
+\end{equation}
+The sum is coefficientwise maximal at $e=0$. Indeed, by taking successive differences, each of the three sequences is a sum of indicators of centered lattice intervals weighted by nonnegative polynomials. At zero shift the three intervals are nested, so their intersection attains its maximum possible cardinality.
+
+After multiplication by $B(2r,r)$, the prefactor in~\Eref{A2} becomes a monomial times a Gaussian multinomial coefficient. This proves $B(2r,r)D_{k,h}\succeq0$ uniformly. When $2h=r$ or $h=\ell-k$, the original prefactor is already a monomial times a Gaussian binomial, so $D_{k,h}\succeq0$ in those cases. In general one cannot cancel a positive factor in the coefficientwise order, which is why we need the following refinement.
+
+\subsection{A sufficient inequality without denominators}\label{app:auxiliary}
+
+Take $U,N\ge0$ with $U+N$ even and at most $2h$. For $y\equiv h-U\pmod2$ put
+\begin{equation}
+M_y=\sum_{i=0}^h T_i T_{h-i}\,
+ B\Bigl(U,\frac{U+2i-h-y}{2}\Bigr)\,
+ B\Bigl(N,\frac{N+2i-h+y}{2}\Bigr).
+\lab{A3}
+\end{equation}
+The \emph{auxiliary inequality} is
+\begin{equation}
+M_y\succeq M_{y+2}\qquad (0\le y<(U+N)/2).
+\lab{A4}
+\end{equation}
+The substitution $i\mapsto h-i$ gives symmetry in $y$ and hence invariance under exchange of $U$ and $N$. Outside $|y|\le(U+N)/2$ the sum vanishes. Every nonzero summand has the same degree
+\[
+L_y=2m^2-mh+(2h^2+U^2+N^2-2y^2)/4.
+\]
+Hence $M_y$ is symmetric unimodal. Reversing~\Eref{A4} gives $M_y\succeq q^{2y+2}M_{y+2}$.
+
+\lead{Two cases of~\Eref{A4} for arbitrary size}
+If $U=N$, fix $i$ and denote the two lower indices at $y$ by $a$ and $c$. For nonzero terms, the ratio at $y+2$ to that at $y$ is $[a][N-c]/([c+1][U-a+1])$. Both denominator arguments exceed the corresponding numerator arguments by $y+1$, and an index valid at $y+2$ is valid at $y$. Apply Lemma~\ref{lem:comparison} term by term.
+
+If $U=0$ and $N=2h$, the only possible $i$ is $(h+y)/2$, and the ratio is the unshifted $W$ ratio from Section~\ref{app:allindices}. This proves the second case.
+
+\lead{Why the auxiliary inequality suffices}
+We use the following form of the $q$-Vandermonde identity, for $p=x+x'$:
+\begin{equation}
+B(r,x)B(r,x')=\sum_s q^{s(r-p+s)}
+ B(r,p-s)\, B(p-s,s)\, B(p-2s,x-s).
+\lab{A5}
+\end{equation}
+To verify it, combine the first three Gaussian factors on the right into $B(r,x)B(x,s)B(r-x,x'-s)$ by cancelling factorials, and sum by the $q$-Vandermonde identity.
+
+Apply~\Eref{A5} with $x=k+e+i$ and $x'=k-e+j$, so that $p=2k+h$. Split the next factor by
+\[
+B(x,2i)=\sum_t q^{(2i-t)(s-t)} B(s,t)\, B(x-s,2i-t),
+\]
+and likewise for $x',j$ with summation variable $u$. Set $c=t+u$, $N=2h-c$ and $b=p-2s-N$. By cancellation,
+\begin{align*}
+ &B(p-2s,x-s)\,B(x-s,2i-t)\,B(x'-s,2j-u)\\
+ &\qquad=B(p-2s,N)\,B(N,2i-t)\,B(b,x-s-2i+t).
+\end{align*}
+Apply~\Eref{A5} again to $B(s,t)B(s,u)$, with summation variable $v$. Put $U=c-2v$ and $y=2i-h-2t+c$. Then
+\[
+i^2+j^2+(2i-t)(s-t)+(2j-u)(s-u)
+=\frac{h^2+N(2s-c)+y^2}{2},
+\]
+and the change of variables gives
+\[
+ t-v=\frac{U+2i-h-y}{2},\quad 2i-t=\frac{N+2i-h+y}{2},\quad
+ x-s-2i+t=\frac{b-y}{2}+e .
+\]
+In particular, $t$ is an integer precisely when $y\equiv h-U\pmod 2$. Combining these identities and collecting the $i$-sum as in~\Eref{A3} gives
+\begin{equation}
+\begin{aligned}
+P_h(e)&=\sum_{s,c,v} q^{mh+s(r-p+s)+v(s-c+v)}
+ B(r,p-s)\,B(p-s,s)\,B(p-2s,N)\,B(s,c-v)\,B(c-v,v)\\
+ &\qquad\times\sum_{y\equiv h-U\ (\mathrm{mod}\ 2)}
+ q^{(h^2+N(2s-c)+y^2)/2}\,M_y\,
+ B\Bigl(b,\frac{b-y}{2}+e\Bigr),
+\end{aligned}
+\lab{A6}
+\end{equation}
+with ranges
+\[
+ \max(0,p-r)\le s\le\lfloor p/2\rfloor,\quad
+ \max(0,2h-p+2s)\le c\le\min(2s,2h),\quad
+ \max(0,c-s)\le v\le\lfloor c/2\rfloor .
+\]
+The inner sum runs over the entire indicated parity class, including shifted endpoints, and its exponent is a nonnegative integer by parity. The two factors depending on $y$ are symmetric decreasing sequences at $e=0$, by the reversed form of~\Eref{A4} and Gaussian unimodality in the lower index. The interval argument of Section~\ref{app:allindices} therefore gives $P_h(0)\succeq P_h(-1)$ whenever~\Eref{A4} holds at this $h$.
+
+\subsection{Certificates simultaneous in \texorpdfstring{$m$}{m}}\label{app:certificates}
+
+For an integer $a$, let $\mathcal C(a)$ be the set of formal series $G=\sum_{x\ge0}g_xq^x$ with $g_x\ge0$ and $g_x\ge g_w$ whenever $0\le w<x$ and $w+x<a$. At index $x$, only $w=\min(x-1,a-x-1)$ needs to be tested if it is nonnegative, since all earlier eligible indices lie in the increasing part.
+
+If $X$ is symmetric unimodal of degree $d$ and $G\in\mathcal C(a)$, then $(1-q)GX$ has nonnegative coefficients through degree $(a+d)/2$. Indeed, for a centered string $q^t[1+d-2t]$ in $X$, the coefficient at $u$ is $g_{u-t}-g_{u-d+t-1}$, with negative indices read as zero, and the two indices sum to $2u-d-1<a$ in this range.
+
+Put $I=\lceil h/2\rceil$, $j=h-i$, $X_i=T_iT_j$, $d_i=i^2+j^2$, $M=2m^2-mh$ and $D=L_y-M$. Write $M_y-M_{y+2}=\sum_{i=I}^h X_i P_i$, where $P_i$ combines the signed Gaussian products from~\Eref{A3} for the distinct indices in $\{i,j\}$. Let $n_i=D-d_i$. For $i<h$ define
+\[
+v_i=i-j+1,\qquad
+R_i=\frac{(1+q^{i+1})(1-q^{2i+1})}{(1+q^j)(1-q^{2j-1})}.
+\]
+For $i<h$ we have $X_{i+1}/X_i=R_i[m+j]/[m+i+1]$. We seek polynomials $W_i$, with $W_I=W_{h+1}=0$, satisfying
+\begin{equation}
+W_i\in\mathcal C\bigl(n_i-2(j+1)\bigr),\qquad
+G_i=\frac{P_i+W_i-R_i W_{i+1}}{1-q}\in\mathcal C(n_i),
+\lab{A7}
+\end{equation}
+with $R_hW_{h+1}$ read as zero. Direct telescoping gives
+\[
+M_y-M_{y+2}
+=\sum_{i=I}^h (1-q)X_i G_i+
+\sum_{i=I}^{h-1} X_{i+1}W_{i+1}
+ \frac{q^{m+j}[v_i]}{[m+j]}.
+\]
+The first sum is nonnegative through degree $(M+D)/2$ by the string argument. For the second, write $1/[m+j]=(1-q)\sum_{u\ge0}q^{u(m+j)}$. The bound in~\Eref{A7} for $W_{i+1}$ is $n_{i+1}-2j$, so $(1-q)X_{i+1}W_{i+1}$ is nonnegative through degree $(M+D)/2-j$, and the shift by $m+j$ suffices.
+
+If the right side of~\Eref{A4} vanishes, there is nothing to prove. Otherwise the comparison extends to all degrees by reflection as in Section~\ref{app:ingredients}, since $L_y-L_{y+2}=2y+2$.
+
+\lead{Finite construction}
+The program \filename{verify\_layers.cpp} works downward in $i$ from $h$. For each degree $t$, let $S$ be the running sum of the coefficients of $P_i-R_i W_{i+1}$ through degree $t$, plus those of $W_i$ strictly before $t$. Define
+\[
+d=\min(t-1,\,n_i-1-t),\qquad
+e=\min(t-1,\,n_i-2j-3-t).
+\]
+Write $w_t,g_t$ for the coefficients of $W_i,G_i$, and set $w_t=\max(w_e,\,g_d-S)$ and $g_t=S+w_t$, again taking zero for negative indices. This enforces both conditions in~\Eref{A7}. The certificate succeeds if $W_I=0$.
+
+\lead{Why the finite test suffices}
+The series $(P_i-R_iW_{i+1})/(1-q)$ is periodic beyond degree $\max(\deg P_i,\deg W_{i+1}+3v_i)$, with period $2j(2j-1)$ when $W_{i+1}\ne0$. Indeed, $1-q$ cancels in the numerator of $R_i$, and the coprime factors $1+q^j$ and $1-q^{2j-1}$ both divide $1-q^{2j(2j-1)}$. Polynomial division gives the stated safe starting bound. If $W_{i+1}=0$, only an eventual constant remains.
+
+More precisely, the rational part $R_i/(1-q)$ has numerator degree $3i+1$ and denominator degree $3j-1$. After multiplication by $W_{i+1}$, its polynomial part has degree at most $\deg W_{i+1}+3v_i-1$. The proper fraction has a periodic coefficient sequence from degree zero, since its denominator divides $1-q^{2j(2j-1)}$. This justifies the cutoff even when the numerator is longer than one period.
+
+The program continues for at least one whole period beyond both this bound and $n_i$, and then sets all subsequent $w_t=0$. Later values of $g_t$ are bounded below by the already tested values in their residue classes, because the cumulative contribution of $W_i$ is nondecreasing, and no pairwise comparison remains beyond $n_i$. As a further safeguard, the program checks one additional whole period with no new coefficients of $W_i$.
+
+\lead{Integer arithmetic}
+The program uses signed 128-bit integers for all coefficients, with overflow-checked addition and subtraction. It computes adjacent Gaussian products by factorial ratios, truncating only above the known degree of the resulting polynomial. It is compiled and run with
+\begin{verbatim}
+g++ -std=c++17 -O3 -pthread verify_layers.cpp -o verify_layers
+./verify_layers 64
+\end{verbatim}
+The run returned $742{,}576$ verified certificates. The loops cover $1\le h\le64$, $0\le U\le h$, $U\le N\le2h-U$ with $N\equiv U\pmod 2$, and $0\le y<(U+N)/2$ with $y\equiv h-U\pmod 2$, omitting exactly the two analytic cases of Section~\ref{app:auxiliary}. The case $h=0$ is immediate.
+
+\subsection{Proof of Lemma~\ref{lem:boundary}}
+
+Equation~\Eref{A6} together with the certificates gives $D_{k,h}\succeq0$ for all $h\le64$, with no bound on $m$, $k$ or $\ell$. When $k\le32$, this covers all $0\le h\le2k$. Symmetry and the middle cases cover every row with $r\le67$. In all other rows, every term with $h\ge65$ starts in degree at least $mh+\lceil h^2/2\rceil\ge65m+2113$, which proves the coefficient bound. \qed
+
+% ===============================================================
+\section*{Code availability}
+% ===============================================================
+
+The source code for all computations (\filename{integrate.cpp}, \filename{local.cpp}, \filename{proof.cpp}, \filename{verify\_layers.cpp}, \filename{elementary.hpp}, \filename{run.sh} and the scripts in \filename{audit/}) is available at
+\url{https://github.com/TODO/TODO}.
+% TODO: add the repository URL, and optionally a Zenodo DOI for the archived release.
+
+% ===============================================================
+\section*{Acknowledgements}
+% ===============================================================
+
+% TODO: thank anyone who read drafts, checked computations, or endorsed the arXiv submission.
+The author thanks TODO for helpful comments.
+
+% ===============================================================
+% References
+% ===============================================================
+% TODO: double-check volume, page and year details against the published versions.
+\begin{thebibliography}{99}
+
+\bibitem{AG}
+E.~Allen and I.~Gheorghiciuc,
+\emph{On super Catalan polynomials},
+preprint (2014), \href{https://arxiv.org/abs/1403.5296}{arXiv:1403.5296}.
+
+\bibitem{Butler}
+L.~M.~Butler,
+\emph{The $q$-log-concavity of $q$-binomial coefficients},
+J. Combin. Theory Ser. A \textbf{54} (1990), 54--63.
+
+\bibitem{CWY}
+W.~Y.~C.~Chen, L.~X.~W.~Wang and A.~L.~B.~Yang,
+\emph{Schur positivity and the $q$-log-convexity of the Narayana polynomials},
+J. Algebraic Combin. \textbf{32} (2010), 303--338.
+
+\bibitem{Gessel}
+I.~M.~Gessel,
+\emph{Super ballot numbers},
+J. Symbolic Comput. \textbf{14} (1992), 179--194.
+
+\bibitem{Krattenthaler}
+C.~Krattenthaler,
+\emph{On the $q$-log-concavity of Gaussian binomial coefficients},
+Monatsh. Math. \textbf{107} (1989), 333--339.
+
+\bibitem{OHara}
+K.~M.~O'Hara,
+\emph{Unimodality of Gaussian coefficients: a constructive proof},
+J. Combin. Theory Ser. A \textbf{53} (1990), 29--52.
+
+\bibitem{Qin}
+C.~Qin,
+\emph{Unimodality of the $q$-super Catalan polynomials},
+preprint (2026), \href{https://arxiv.org/abs/2611.38062}{arXiv:2611.38062}.
+
+\bibitem{RCT}
+A.~Rodelet--Causse and L.~Tevlin,
+\emph{$q$-Super Catalan numbers: combinatorial identities, generating functions, and Narayana refinements},
+Adv. in Appl. Math. \textbf{169} (2025), Paper No.~102911;
+\href{https://arxiv.org/abs/2505.09821}{arXiv:2505.09821}.
+
+\bibitem{Sagan}
+B.~E.~Sagan,
+\emph{Inductive proofs of $q$-log concavity},
+Discrete Math. \textbf{99} (1992), 289--306.
+
+\bibitem{Stanley}
+R.~P.~Stanley,
+\emph{Log-concave and unimodal sequences in algebra, combinatorics, and geometry},
+Ann. New York Acad. Sci. \textbf{576} (1989), 500--535.
+
+\bibitem{Tevlin}
+L.~Tevlin,
+\emph{$q$-$\gamma$-positivity of two $q$-Narayana polynomials},
+preprint (2026), \href{https://arxiv.org/abs/2611.15811}{arXiv:2611.15811}.
+
+\bibitem{Tucker}
+W.~Tucker,
+\emph{Validated Numerics: A Short Introduction to Rigorous Computations},
+Princeton University Press, Princeton, NJ, 2011.
+
+\bibitem{WZ}
+S.~O.~Warnaar and W.~Zudilin,
+\emph{A $q$-rious positivity},
+Aequationes Math. \textbf{81} (2011), 177--183.
+
+\end{thebibliography}
+
+\end{document}

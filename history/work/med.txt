@@ -1,0 +1,28 @@
+struct Mid{
+ double pre[84][cap+1],up[cap+1];
+ void build(bool cost,double w,double W){
+  up[0]=0;
+  for(int i=1;i<=cap;i++){
+    double y=double(i-1)/D;
+    double z=y?sin(min(1.5707963267948966,W*y/2))/sinh(y):W/2;
+    up[i]=up[i-1]+(.5*log1p(z*z)+(cost?C(y):0))/D;
+  }
+  for(int H:{1,3,6,10,15,20,25,30,36,42,50,60,70,82}){
+   pre[H][0]=0;
+   for(int i=1;i<=cap;i++){
+    double x=double(i-1)/D,y=double(i+H)/D;
+    double t=x*w/2,v=y*W/2;
+    double z=x?abs(sin(t))/sinh(x):w/2;
+    if(floor(t/M_PI)!=floor(v/M_PI))z=0;
+    else z=min(z,abs(sin(v))/sinh(y)*w/W);
+    pre[H][i]=pre[H][i-1]+(.5*log1p(z*z)+(cost?C(x):0))/D;
+   }
+  }
+ }
+ double pref(int i,int H){
+  for(int h:{1,3,6,10,15,20,25,30,36,42,50,60,70,82})
+   if(h>=H)return pre[h][min(cap,i)];
+  abort();
+ }
+ double upper(int i,int j){return up[min(j,cap)]-up[min(i,cap)];}
+}med;

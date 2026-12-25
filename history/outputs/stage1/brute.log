@@ -1,0 +1,2 @@
+all n=1..60 cases=35990 failures=0
+analytic n=66..105 cases=5950 failures=0

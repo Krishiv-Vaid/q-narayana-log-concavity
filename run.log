@@ -1,0 +1,42 @@
+Apple clang version 21.0.0 (clang-2100.1.1.101)
+JOBS=3
+integrate
+FLINT 3.6.0, precision 64 bits
+Main [0.706453599831900 +/- 4.07e-16]
+Gaussian through 15 [0.417867737290756 +/- 4.37e-16]
+Envelope [10.02223380486605 +/- 5.29e-15]
+Wall seconds 0.031
+integrate elapsed 0 s
+local
+FLINT 3.6.0, precision 64 bits
+variance ok 63921
+mode 1 ok 75734715
+mode 2 ok 79435620
+mode 3 ok 113836959
+mode 4 ok 161594748
+Wall seconds 267.131
+local elapsed 267 s
+proof
+FLINT 3.6.0, precision 64 bits
+far ok 0 2412
+mid ok 0 148340
+far ok 1 150692
+mid ok 1 277390
+Wall seconds 35.729
+proof elapsed 36 s
+verify_layers
+Completed h = 5
+Completed h = 10
+Completed h = 15
+Completed h = 20
+Completed h = 25
+Completed h = 30
+Completed h = 35
+Completed h = 40
+Completed h = 45
+Completed h = 50
+Completed h = 55
+Completed h = 60
+Verified 742576 certificates through h = 64
+verify_layers elapsed 32 s
+Total with compilation 339 s

@@ -1,0 +1,96 @@
+\section{Introduction}\label{sec:intro}
+
+Rodelet--Causse and Tevlin~\cite{RCT} introduced the $q$-$m$-Narayana
+numbers as a refinement of the $q$-super Catalan numbers. They asked
+whether log-concavity of each row holds coefficient by coefficient
+in $q$~\cite[Conjecture~2]{RCT}.
+
+For an indeterminate $q$, set
+\[
+ [j]=\frac{1-q^j}{1-q},\qquad
+ [j]!=\prod_{v=1}^{j}[v],\qquad
+ B(j,i)=\frac{[j]!}{[i]!\,[j-i]!}.
+\]
+Here $[0]!=1$ and $B(j,i)=0$ outside $0\le i\le j$. For polynomials
+$P,Q$, write $P\succeq Q$ if $P-Q$ has nonnegative coefficients.
+Fix integers $0\le m\le n$, put $r=n-m$, and define
+\[
+ N_k=N^{(m)}_{n,k}(q)
+ =\frac{B(2m,m)B(n,k)B(n,k+m)}{B(n,m)}
+ \qquad (0\le k\le r).
+\]
+
+\begin{theorem}\label{main}
+For every $0\le m\le n$ and $1\le k<n-m$, we have
+\[
+ D_k=N_k^2-N_{k-1}N_{k+1}\ \in\ \mathbb Z_{\ge0}[q].
+\]
+\end{theorem}
+
+More explicitly, if $n_{k,j}=[q^j]N_k$, the assertion in degree $s$ is
+\[
+ \sum_{j=0}^{s}n_{k,j}\,n_{k,s-j}
+ \ \ge\ \sum_{j=0}^{s}n_{k-1,j}\,n_{k+1,s-j}.
+\]
+Equality holds at $s=0$ because every $N_k$ has constant term one.
+Summing over $s$ gives ordinary log-concavity at $q=1$.
+
+\subsection{Background}
+For a survey of log-concavity and unimodality in combinatorics,
+see Stanley~\cite{Stanley}. Butler~\cite{Butler} and
+Krattenthaler~\cite{Krattenthaler} proved coefficientwise
+log-concavity for the Gaussian binomial coefficients. Sagan~\cite{Sagan}
+gave inductive proofs for Gaussian polynomials and $q$-Stirling numbers.
+Chen, Wang and Yang~\cite{CWY} obtained strong $q$-log-concavity
+for the $q$-Narayana numbers using Schur positivity.
+
+The super Catalan numbers studied by Gessel~\cite{Gessel} are
+$(2m)!(2n)!/(m!\,n!\,(m+n)!)$. For their $q$-analogues, see
+Warnaar and Zudilin~\cite{WZ} and Allen and Gheorghiciuc~\cite{AG}.
+The refinement considered here has symmetric, coefficientwise
+unimodal rows~\cite[Corollary~2]{Tevlin}. Appendix~\ref{app} also
+derives this comparison from the positive expansion
+of Rodelet--Causse and Tevlin~\cite[Eq.~(117)]{RCT}.
+
+\subsection{Structure of the proof}
+The algebraic argument groups the summands of $D_k$ into layers
+indexed by $h$. The comparison in Appendix~\ref{app} uses Qin's
+unimodality theorem~\cite[Theorem~1.1]{Qin} essentially.
+For $h\le64$ it reduces the desired inequalities to exact
+certificates valid for every $m$ and every row length. These layers
+exhaust the difference when $\min(k,r-k)\le32$. At the other
+positions they still settle every coefficient below degree $65m+2113$.
+
+For the remaining coefficients we factor out $N_k^2$ and choose
+the radius in Cauchy's formula so that the mean of the tilted
+coefficient distribution matches the target degree. Sections~\ref{sec:reduction}--\ref{sec:central}
+reduce positivity to a lower bound near the positive axis and upper
+bounds on the rest of the contour. Sections~\ref{sec:short}--\ref{sec:transfer}
+establish these estimates. Section~\ref{sec:checks} describes the
+numerical certificates and their reproduction. All finite decimals
+in inequalities denote exact rationals.
+
+\begin{remark}[Dependencies and verification]\label{status}
+Qin~\cite{Qin} and Tevlin~\cite{Tevlin} are recent preprints.
+Even for bounded $i$, Appendix~\ref{app} needs symmetric unimodality
+of $T_i$ for every $m$. The computations here do not verify Qin's
+theorem. OpenAI's Codex reran the original numerical programs and
+ported their subdivision algorithm to FLINT ball arithmetic. Codex
+ran the port and the checked integer verifier. The direct polynomial
+calculation in Section~\ref{checks} is independent of the contour
+method. It checks only finite ranges. The full proof has not been
+formally verified or independently reproduced by a human reviewer.
+\end{remark}
+
+\section{Reduction to the interior coefficients}\label{sec:reduction}
+
+Put $\ell=r-k$. Since $N_k=N_{\ell}$, we may assume $k\le\ell$.
+We first isolate the part of the argument proved in Appendix~\ref{app}.
+
+\begin{lemma}[Boundary coefficients]\label{lem:boundary}
+If $\min(k,\ell)\le32$, then $D_k\succeq0$. For every interior
+position $k$, the coefficients of $D_k$ below degree $65m+2113$
+are nonnegative.
+\end{lemma}
+
+Henceforth $k\ge33$. 

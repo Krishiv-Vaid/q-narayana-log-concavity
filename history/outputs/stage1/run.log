@@ -1,0 +1,11 @@
+main 0.70645360, Gaussian tail 0.41786774, envelope integral 10.02223380
+variance ok 63921
+mode 1 ok 75734715
+mode 2 ok 79435620
+mode 3 ok 113836959
+mode 4 ok 161594748
+far ok 0 2412
+mid ok 0 148340
+far ok 1 150692
+mid ok 1 277390
+Verified 742576 certificates through h = 64

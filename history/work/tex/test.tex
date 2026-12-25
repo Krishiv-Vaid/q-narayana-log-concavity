@@ -1,0 +1,198 @@
+% Full standalone draft. Compile twice to resolve cross-references.
+\documentclass[11pt,letterpaper]{article}
+\usepackage[margin=1in,headheight=15pt]{geometry}
+\usepackage{amsmath,amsthm,amssymb,booktabs,xcolor,tikz}
+\usepackage{microtype,fancyhdr}
+\definecolor{navy}{HTML}{183450}
+\definecolor{pine}{HTML}{08685F}
+\usepackage[colorlinks=true,linkcolor=navy,citecolor=pine,urlcolor=pine,bookmarksnumbered=true]{hyperref}
+\hypersetup{pdftitle={Coefficientwise log-concavity of the q-m-Narayana numbers}}
+\newcommand{\TODO}[1]{\textcolor{red!70!black}{\textsf{[TODO\,---\,#1]}}}
+\newcommand{\lab}[1]{\tag{#1}\label{eq:#1}}
+\newcommand{\lead}[1]{\par\smallskip\noindent\textbf{\color{pine}#1.}\enspace\ignorespaces}
+\newtheorem{theorem}{Theorem}[section]
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem*{comparison}{Comparison lemma}
+\setlength{\emergencystretch}{2em}
+\setlength{\parskip}{2pt plus 1pt}
+\raggedbottom
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\footnotesize\scshape\color{navy}Coefficientwise log-concavity}
+\fancyhead[R]{\footnotesize\color{pine}Research draft}
+\fancyfoot[C]{\thepage}
+\renewcommand{\headrulewidth}{.3pt}
+\begin{document}
+\thispagestyle{plain}
+\noindent{\sffamily\small\color{pine} ALGEBRAIC COMBINATORICS\hfill PROPOSED COMPUTER-ASSISTED PROOF}
+\par\smallskip\hrule\bigskip
+{\noindent\huge\bfseries\color{navy}Coefficientwise log-concavity of the\\
+$\boldsymbol q$-$\boldsymbol m$-Narayana numbers\par}
+\medskip
+\noindent\TODO{Author name and order}\\
+\TODO{Affiliation}\\
+\TODO{Corresponding email}
+\begin{abstract}
+We present a computer-assisted argument for Conjecture~2 of Rodelet--Causse and Tevlin. A finite family of algebraic certificates controls the first 32 positions from either end of every row and an initial segment of every difference polynomial. We handle the remaining coefficients by deforming the contour in Cauchy's formula. The estimates leave a normalized margin of at least $0.123$. The algebraic argument depends essentially on Qin's unimodality theorem.
+\end{abstract}
+\section{Introduction}
+For the indeterminate $q$, define
+\[
+ [j]=\frac{1-q^j}{1-q},\qquad [j]!=\prod_{v=1}^{j}[v],\qquad [0]!=1,\qquad
+ B(j,i)=\frac{[j]!}{[i]!\,[j-i]!}.
+\]
+We set $B(j,i)=0$ unless $0\le i\le j$. Write $P\succeq Q$ if $P-Q$ has nonnegative coefficients. For integers $0\le m\le n$, put $r=n-m$ and
+\[
+ N_k=N_{n,k}^{(m)}(q)=\frac{B(2m,m)B(n,k)B(n,k+m)}{B(n,m)}
+ \qquad(0\le k\le r).
+\]
+\begin{theorem}\label{main}
+For $1\le k<r$ we have
+\[
+ \boxed{\quad D_k=N_k^2-N_{k-1}N_{k+1}\succeq0.\quad}
+\]
+\end{theorem}
+This is the coefficientwise interpretation of Conjecture~2 in \cite{RCT}. The constant term of every $N_k$ is 1, so that of $D_k$ vanishes. The proof uses the positive expansion \cite[Eq.~(117)]{RCT} and, essentially, Qin's unimodality theorem \cite[Theorem~1.1]{Qin}. Appendix~A requires symmetric unimodality of $T_i$ for every $m$, even when $i$ is bounded. Qin \cite{Qin} and Tevlin \cite{Tevlin} are recent preprints. Tevlin's row comparison is also derived here.
+\begin{remark}[Dependencies and verification]\label{status}
+The comparisons in Appendix~A depend on \cite[Theorem~1.1]{Qin} for all $m$. Both \cite{Qin} and \cite{Tevlin} are recent preprints. The present computations do not verify Qin's theorem. OpenAI's Codex reran the supplied C++ programs with notation changes. The earlier extended-precision run changed the numerical routines and acceptance margin but reused the subdivision logic. Neither run is an independent implementation of the analytic argument. The separate Python program in Section~9.2 computes the defining polynomials directly. Its finite comparisons do not certify an infinite family. This manuscript has not been formally verified.
+\end{remark}
+\lead{Plan}
+Appendix~A proves the boundary estimates. Sections~2--4 reduce the remaining problem to estimates on a central arc, a radial segment and an outer arc. Sections~5--8 establish the bounds. Section~9 records the numerical conventions, verification procedures and consistency checks. All decimals in inequalities stand for exact rational numbers.
+\section{Reduction to the interior coefficients}
+
+Let $\ell =r-k$ and suppose $k\le \ell$ by symmetry. By Appendix~A we may assume $k\ge33$, and $D_k$ has nonnegative coefficients below $65m+2113$. Set $P=N_k^2$, $Q=N_{k-1}N_{k+1}$ and $d=m^2+2k\ell$. The polynomials $P,Q$ are palindromic of degrees $2d,2d-4$. With the ordered list $\mathcal{A}=(k,\ell ,m+k,m+\ell )$, retaining repetitions,
+\begin{equation}
+N_k=B(2m,m)\prod_{j=1}^k\frac{[\ell +j][m+\ell +j]}{[j][m+j]},
+ \qquad Q/P=\prod_{a\in\mathcal{A}}\frac{[a]}{[a+1]}=:E .
+\lab{1}
+\end{equation}
+Test $F_-=q^{-k}D_k$ and $F_+=q^{2d}D_k(1/q)$, both of the form $F=P H$ through degree $d$, using the first for the lower half and the second for the reversed upper half. Here $j(a)$ counts occurrences preceding the indicated occurrence of $a$.
+\begin{equation}
+\begin{a\ell igned}
+ H_- &= q^{-k}(1-E)=\sum_a\frac{q^{a-k}}{[a+1]}\prod_{b\prec a}\frac{[b]}{[b+1]},\\
+ H_+ &= 1-q^4E=\sum_a\frac{q^{j(a)}}{[a+1]}\prod_{b\prec a}\frac{[b]}{[b+1]} .
+\end{a\ell igned}
+\lab{2}
+\end{equation}
+These are telescoping identities. In particular $D_k$ vanishes below $k$. It suffices to test $1056\le s\le d$ in $F$. Indeed if $s<1056$ and $k\le1056$, $s+k<2113$. If $s<1056<k$, work modulo $q^{s+1}$ in \eqref{eq:2}. Then $H_-=(1-q)(1+q^{\ell -k})(1+q^m)$ and the product in \eqref{eq:1} after $B(2m,m)$ reduces to $\prod_{j=1}^k((1-q^j)(1-q^{m+j}))^{-1}$, so $1-q$ cancels. For $H_+$ use $F=(1-q^4)P+q^4D_k$. \par Each summand of \eqref{eq:A1} in the Appendix is symmetric unimodal after its shift with center $(m^2+k\ell +ni)/2$. Hence $P$ is increasing through $m^2+k\ell \ge1089$.
+
+Choose $t=e^{-\lambda}$, $\lambda\ge0$, such that $tP'(t)/P(t)=s$. The mean increases continuously from 0 to $d$ since its derivative in $\log t$ is the variance. The denominator exponents of $N_k$ are the two prefixes $1,\ldots,k$ and $1,\ldots,m+k$. Thus if $\lambda>0$,
+\[
+s\le4\sum_{j\ge1}\frac{j}{e^{j\lambda}-1}\le\frac{2\pi^2}{3\lambda^2}
+\]
+by decreasing integral comparison. For $\lambda>0$ put
+
+\[
+ R=\min\{\max(2m,n),2/\lambda\}.
+\]
+When $\lambda=0$, put $R=\max(2m,n)$. Define
+\[
+ x=R\lambda,\quad \eta=1/R,\qquad (a,b,c)=(m,k,\ell)/R .
+\]
+
+We have $R\ge25$, $0\le x\le2$, $c\ge b$, and $\max(2a,a+b+c)\ge1$. Call the case $R=\max(2m,n)$ compact. Here $R\ge66$ and all indices in \eqref{eq:1} divided by $R$ are at most 1. Otherwise $x=2$.
+
+\section{The contour and the required estimates}
+
+Put $z=t e^{iw/R}$, $V=R^{-2}(t\,d/dt)^2\log P(t)$, $u=w\sqrt V$ and $\Phi(w)=e^{-isw/R}P(z)/P(t)$. We establish the following bounds in Sections~5--8.
+\begin{equation}
+\begin{aligned}
+ &3.6\le V\le 2R,\\
+ &|\Phi(w)|\le\exp(-\min(.32Vw^2,5.5+.03V)) &&(0\le w\le4),\\
+ &|\Phi(w)|\ge e^{-.63Vw^2},\qquad
+ |\arg \Phi(w)|\le .33 Vw^3 &&(0\le w\le .9).
+\end{aligned}
+\lab{3}
+\end{equation}
+
+The argument starts at zero and varies continuously along the central arc. Let $\Gamma^+$ be the path in Figure~\ref{path}. Starting at $z=t$, traverse the circle of radius $t$ through angle $4/R$. At that angle continue radially to radius $e^{-2/R}$, then follow the inner circle to angle $\pi$. Complete the closed path by conjugation with reversed orientation. When $x=2$, the radial segment has length zero.
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[x=1cm,y=1cm,>=stealth,font=\small]
+\draw[->,gray] (-.15,0)--(9.65,0) node[right] {$w$};
+\draw[->,gray] (0,-.12)--(0,3.7) node[above] {$|z|$};
+\draw[gray,dashed] (0,1)--(3.65,1) (3.65,0)--(3.65,3) (9,0)--(9,1);
+\node[left] at (0,3) {$t=e^{-x/R}$};
+\node[left] at (0,1) {$e^{-2/R}$};
+\node[below] at (0,0) {$0$};
+\node[below] at (3.65,0) {$w=4$};
+\node[below] at (9,0) {$w=\pi R$};
+\draw[pine,very thick] (0,3)--(3.65,3);
+\draw[pine,very thick,->] (0,3)--(2.25,3) node[midway,above,xshift=7mm]{Central arc};
+\draw[navy,very thick] (3.65,3)--(3.65,1)--(9,1);
+\draw[navy,very thick,->] (3.65,3)--(3.65,1.88);
+\node[right,navy] at (3.79,2){Radial segment};
+\draw[navy,very thick,->] (3.65,1)--(6.75,1);
+\node[above,navy] at (6.3,1.04){Outer arc};
+\foreach \a/\b in {0/3,3.65/3,3.65/1,9/1} \fill[navy] (\a,\b) circle (1.6pt);
+\end{tikzpicture}
+\caption{Upper path in coordinates $(w,|z|)$, where $w=R\arg z$. The arrows indicate orientation. The drawing is schematic for $x<2$, with neither axis to scale.}\label{path}
+\end{figure}
+By \eqref{eq:2}, $F(t)>0$. Cauchy's formula and conjugate symmetry give
+\[
+ \frac{\pi R\sqrt V}{F(t)t^{-s}}[q^s]F
+ =\Re\int_{\Gamma^+}\frac{F(z)z^{-s}}{F(t)t^{-s}}\,
+ \frac{R\sqrt V}{iz}\,dz .
+\]
+On each circular arc the final differential equals $du$. Section~8 bounds the absolute contribution after $w=4$ by $0.060$.
+\section{The multiplier and the central integral}
+\subsection{Amplitude of a summand}
+
+Divide each summand in \eqref{eq:2} at $z$ by its value at $t$. Their weighted mean with the positive real weights from \eqref{eq:2} is $H(z)/H(t)$. Write $S(w)=(w/2)/\sin(w/2)$ with $S(0)=1$. For $0\le w\le4$ each normalized summand has modulus bounded by
+\begin{equation}
+\alpha(w)=\max\{1.18 S(w)e^{.032 w S(w)^2},\
+ \sqrt{1+w^2/4}\,e^{.06w(1+w^2/4)}\}.
+\lab{4}
+\end{equation}
+The following estimates justify this bound. The normalized inverse of a bracket of length $pR$ has modulus at most $\sqrt{1+w^2/4}$ at $x=2$, using $|1-z|/(1-t)\le\sqrt{1+w^2/4}$ and $|1-z^{pR}|\ge1-t^{pR}$. In the compact case use
+$\sinh(xp/2)/(xp/2)\le\sinh(1)<1.18$ and $\sin(wp/2)/(wp/2)\ge1/S(w)$ in the squared modulus formula
+$|1-e^{-p(x-iw)}|^2=4e^{-px}(\sinh^2(px/2)+\sin^2(pw/2))$.
+For consecutive bracket ratios, the modulus of the continuous logarithm of the normalized ratio is bounded by $\eta w$ times the supremum of $|J'|$, $J(y)=y/(e^y-1)$, along $y=p(x-iw')$ for intermediate $p$ and $0\le w'\le w$. This follows by differentiating the logarithm first in $p$, then in $w'$. \par The derivative numerator is $-y^2\int_0^1 v e^{vy}\,dv$. For real $y\ge0$, $|J'(y)|\le1/2$ by $\sinh y\ge y$. Comparison with this real bound yields $\frac12(1+w^2/4)$ at $x=2$ and $.70 S(w)^2$ in the compact case by the same squared modulus formula. Limits apply at zero. There are at most three preceding ratios, which proves \eqref{eq:4}.
+
+For $w\le1.6/\sqrt{3.6}<.844$, each modulus lies in $[.999,1.2]$. For the upper bound, in the compact case the inverse bracket is at most $\sec(w/2)$ by projection, and at $x=2$ use \eqref{eq:4}'s second expression. For the lower bound the inverse is at least 1. Normalized consecutive ratios have modulus at least 1 while the larger length $pR$ satisfies $pw\le2\pi$, since $|\sin(pw/2)|/\sinh(px/2)$ decreases up to that point. Beyond it $x=2$ and each ratio is at least $\tanh(2\pi/.844-\eta )$ by the same modulus formula, sufficient even after cubing.
+
+\subsection{Phase of a summand}
+
+For $0\le w\le1.6/\sqrt{3.6}$, the weighted root mean square of the arguments of the normalized summands is at most $1.04w$. To verify this, in the compact case the argument of a bracket of length $a'+1$ lies between 0 and $a'w/(2R)$ by pairing the decreasing weights. The shift of $H_-$ thus gives absolute argument at most $w$ before the preceding ratios, whose contribution is at most $3(.70)S(.844)^2w/66<.034w$. The shift of $H_+$ is at most $3\eta w$. \par At $x=2$ the bracket normalized at $t$ is within $w/2$ of 1 by the mean of a truncated geometric variable. Its argument is at most $.52w$ in absolute value and nonnegative. For the sign this is immediate up to $pw=\pi$ by summing sines. Beyond that, the argument of $1/(1-z)$ is at least $.4w$ by the arctangent formula ($\eta \le.04$), whereas the numerator has argument at most $\arcsin(e^{-2\pi/w})$. \par The preceding ratios contribute at most $.071w$. For $H_+$ this suffices. For $H_-$ write $d'=(a'-k)/R$. Before the preceding ratios the absolute argument is at most $\max(d',.52)w$. Each weight relative to the first is at most $e^{-2d'}$, so the squared mean divided by $w^2$ is bounded by
+$.52^2+3\sup_{y\ge0}(y^2-.52^2)_+e^{-2y}<.68$.
+Adding $.071$ to the root gives the claimed estimate.
+
+\subsection{The central integral}
+Let $\omega_j$ be the normalized positive weights, $a_j$ the normalized moduli of the summands and $\psi_j$ the phases including $\arg\Phi$. For $0\le u\le1.6$ the weighted triangle inequality gives
+\[
+ \left(\sum_j\omega_j\psi_j^2\right)^{1/2}
+ \le .33Vw^3+1.04w=(.33u^3+1.04u)/\sqrt V.
+\]
+Since $.32u^2\le.32(1.6)^2<5.5$, \eqref{eq:3} and $\cos v\ge1-v^2/2$ imply
+\[
+ |\Phi|\sum_j\omega_j a_j\cos\psi_j
+ \ge .999e^{-.63u^2}-.6e^{-.32u^2}\sum_j\omega_j\psi_j^2.
+\]
+With $V\ge3.6$, the contribution through $u=1.6$ is at least
+
+\[
+\int_0^{1.6}\left(.999 e^{-.63u^2}
+-\frac{.6}{3.6}e^{-.32u^2}(.33u^3+1.04u)^2\right)du>.705.
+\]
+
+For the remaining central arc use $e^{-\min(v_1,v_2)}\le e^{-v_1}+e^{-v_2}$ and the monotonicity of $\alpha$ on $[0,4]$. Since $w\le\min(u/\sqrt{3.6},4)$, the absolute contribution is at most
+\begin{align*}
+ &\int_{1.6}^\infty\alpha(\min(u/\sqrt{3.6},4))e^{-.32u^2}\,du\\
+ &\quad+\sqrt V e^{-5.5-.03V}\int_0^4 \alpha(w)\,dw<.420+.102 .
+\end{align*}
+
+The program \texttt{integrate.cpp} bounds these integrals by endpoint rectangles of width $.001$, using monotonicity of the individual factors. The first tail after 15 is less than $10^{-25}$ by Gaussian integration. The maximum of $\sqrt V e^{-5.5-.03V}$ is $e^{-6}/\sqrt{.06}$. With the outer bound this gives a positive margin of at least $.705-.420-.102-.060=.123$. It remains to prove the estimates used above.
+
+\begin{table}[htbp]\centering
+\caption{Contributions to the normalized lower bound.}
+\begin{tabular}{lr}\toprule
+Contribution & Bound\\\midrule
+Initial arc through $u=1.6$ & $+.705$\\
+Gaussian tail & $-.420$\\
+Second envelope term & $-.102$\\
+Radial segment and outer arc & $-.060$\\\midrule
+Total & $+.123$\\\bottomrule
+\end{tabular}
+\end{table}
+\section{Local estimates for short factors}
+\end{document}

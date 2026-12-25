@@ -1,0 +1,10 @@
+cff-version: 1.2.0
+message: "If you use these computational materials, please cite them and the accompanying manuscript."
+type: software
+title: "Coefficientwise log-concavity of the q-m-Narayana numbers: computational materials"
+authors:
+  - family-names: Vaid
+    given-names: Krishiv
+    affiliation: University of Waterloo
+    orcid: "https://orcid.org/0009-0008-0402-5703"
+              

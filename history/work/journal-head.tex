@@ -1,0 +1,122 @@
+% Coefficientwise log-concavity of the q-m-Narayana numbers
+% Standalone source. Compile twice with pdfLaTeX or XeLaTeX.
+% All references, tables and the vector figure are included.
+% The numerical programs are distributed separately.
+\documentclass[11pt,twoside,letterpaper]{article}
+
+% ---------- Author and release information ----------
+% Fill the five empty fields as appropriate. Empty fields do not print.
+% Use ordinary LaTeX for the affiliation and acknowledgements.
+% Give the repository as a complete URL and the DOI without https://doi.org/.
+\newcommand{\AuthorName}{Krishiv Vaid}
+\newcommand{\Affiliation}{}     % TODO: institutional affiliation or address
+\newcommand{\AuthorEmail}{}     % TODO: correspondence address
+\newcommand{\AuthorThanks}{}    % TODO: acknowledgements and funding, if applicable
+\newcommand{\RepositoryURL}{}   % TODO: public repository URL
+\newcommand{\ReleaseDOI}{}      % TODO: archived release DOI
+% Review the statement on computational and writing assistance at the end.
+
+% ---------- Page and type ----------
+\usepackage[textwidth=6.05in,textheight=8.75in,centering,
+            headheight=14pt,headsep=19pt,footskip=27pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{booktabs,microtype,fancyhdr,tikz}
+\usepackage[hidelinks,hypertexnames=false,bookmarksnumbered=true]{hyperref}
+\hypersetup{
+  pdftitle={Coefficientwise log-concavity of the q-m-Narayana numbers},
+  pdfauthor={\AuthorName},
+  pdfsubject={Algebraic combinatorics},
+  pdfkeywords={q-Narayana numbers, log-concavity, Gaussian binomial coefficients,
+               q-super Catalan polynomials, computer-assisted proof}
+}
+\setlength{\parindent}{1.3em}
+\setlength{\emergencystretch}{2em}
+\setlength{\textfloatsep}{15pt plus 3pt minus 3pt}
+\setlength{\intextsep}{14pt plus 3pt minus 3pt}
+\setlength{\abovecaptionskip}{6pt}
+\setlength{\belowcaptionskip}{5pt}
+\setlength{\tabcolsep}{7pt}
+\renewcommand{\arraystretch}{1.12}
+\clubpenalty=10000
+\widowpenalty=10000
+\displaywidowpenalty=10000
+\allowdisplaybreaks[1]
+\raggedbottom
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[LE,RO]{\small\thepage}
+\fancyhead[CE]{\small\scshape\AuthorName}
+\fancyhead[CO]{\small\scshape Log-concavity of the $q$-$m$-Narayana numbers}
+\renewcommand{\headrulewidth}{0pt}
+
+% ---------- Section headings and captions ----------
+\makeatletter
+\renewcommand{\section}{\@startsection{section}{1}{\z@}%
+  {-3.2ex plus -.7ex minus -.2ex}{1.6ex plus .3ex}%
+  {\normalfont\centering\large\scshape}}
+\renewcommand{\subsection}{\@startsection{subsection}{2}{\z@}%
+  {-2.5ex plus -.5ex minus -.2ex}{.9ex plus .2ex}%
+  {\normalfont\normalsize\bfseries}}
+\renewcommand{\@seccntformat}[1]{\csname the#1\endcsname.\enspace}
+\long\def\@makecaption#1#2{%
+  \vskip\abovecaptionskip
+  \begingroup\small
+    \sbox\@tempboxa{\textsc{#1.}\enspace #2}%
+    \ifdim\wd\@tempboxa>\hsize
+      \noindent\textsc{#1.}\enspace #2\par
+    \else
+      \hbox to\hsize{\hfil\box\@tempboxa\hfil}%
+    \fi
+  \endgroup
+  \vskip\belowcaptionskip}
+\newcommand{\ifprovided}[2]{\ifx#1\@empty\else#2\fi}
+\makeatother
+
+% ---------- Numbering and notation ----------
+\theoremstyle{plain}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{conjecture}[theorem]{Conjecture}
+\newtheorem*{comparison}{Comparison lemma}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+% Retain the equation identifiers used in the verification materials.
+\newcommand{\lab}[1]{\tag{#1}\label{eq:#1}}
+\newcommand{\lead}[1]{\par\smallskip\noindent\textit{#1.}\enspace\ignorespaces}
+
+\begin{document}
+\thispagestyle{plain}
+\pdfbookmark[0]{Coefficientwise log-concavity of the q-m-Narayana numbers}{title}
+\begin{center}
+  {\huge\bfseries Coefficientwise log-concavity of the\\[3pt]
+   $\boldsymbol{q}$-$\boldsymbol{m}$-Narayana numbers\par}
+  \vspace{12pt}
+  {\large\scshape\AuthorName\par}
+  \ifprovided{\Affiliation}{\smallskip{\small\Affiliation\par}}
+  \ifprovided{\AuthorEmail}{{\small\href{mailto:\AuthorEmail}{\texttt{\AuthorEmail}}\par}}
+\end{center}
+\medskip
+\begin{list}{}{\setlength{\leftmargin}{1.6em}\setlength{\rightmargin}{1.6em}
+               \setlength{\topsep}{0pt}\setlength{\parsep}{4pt}}
+\item[]\small
+\textsc{Abstract.}\enspace
+We present a computer-assisted proof of the conjecture of
+Rodelet--Causse and Tevlin that the $q$-$m$-Narayana numbers form
+a coefficientwise log-concave sequence in each row. An expansion in
+$q$-super Catalan polynomials and Qin's unimodality theorem reduce
+the first $32$ positions at either end of every row to finitely many
+integer certificates. The same certificates control the low-degree
+coefficients at all positions. For the remaining coefficients we use
+Cauchy's formula on a deformed contour. Bounds verified by real ball
+arithmetic leave a normalized lower bound of $0.123$. We also formulate
+a polynomial inequality that would yield a purely algebraic proof and
+verify it through layer $80$.
+
+\textit{2020 Mathematics Subject Classification.}\enspace
+Primary 05A20. Secondary 05A10, 05A30, 30E20, 65G30.
+
+\textit{Keywords.}\enspace
+$q$-Narayana numbers, coefficientwise log-concavity, $q$-super Catalan
+polynomials, Gaussian binomial coefficients, saddle-point method.
+\end{list}
+

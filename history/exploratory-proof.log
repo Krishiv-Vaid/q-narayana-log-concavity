@@ -1,0 +1,6 @@
+FLINT 3.6.0, precision 64 bits
+far ok 0 2412
+mid ok 0 148340
+far ok 1 150692
+mid ok 1 277069
+Wall seconds 39.441

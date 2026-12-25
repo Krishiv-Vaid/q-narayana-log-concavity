@@ -1,0 +1,7 @@
+FLINT 3.6.0, precision 64 bits
+variance ok 63921
+mode 1 ok 75734715
+mode 2 ok 79435620
+mode 3 ok 113836959
+mode 4 ok 161594748
+Wall seconds 297.812
